@@ -3,30 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logiciel Matrice PSS & Gestion de Chantier</title>
+    <title>Gestion de Chantier & Matrice PSS Dynamique</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
-        /* Style pour masquer les barres de défilement des menus déroulants */
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 3px;
-        }
-        /* Impression & Export PDF */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        
         @media print {
-            body { background-color: #ffffff !important; color: #000000 !important; }
+            body { background-color: #ffffff !important; color: #000000 !important; font-size: 11px; }
             .no-print { display: none !important; }
             .print-full-width { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
             table { page-break-inside: auto; border: 1px solid #cbd5e1 !important; width: 100% !important; }
             tr { page-break-inside: avoid; page-break-after: auto; }
-            th, td { padding: 6px 8px !important; font-size: 10px !important; border: 1px solid #cbd5e1 !important; color: #000000 !important; }
-            th { background-color: #f1f5f9 !important; color: #000000 !important; font-weight: bold !important; }
-            .print-section { display: block !important; margin-bottom: 20px; page-break-inside: avoid; }
+            th, td { padding: 6px 8px !important; border: 1px solid #cbd5e1 !important; }
+            input, textarea, select { border: none !important; background: transparent !important; padding: 0 !important; appearance: none; }
         }
     </style>
 </head>
@@ -37,877 +28,400 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                     <h1 class="text-xl font-bold tracking-tight flex items-center gap-2">
-                        🏗️ Plateforme PSS & Pilotage de Chantier
+                        🛡️ Application de Gestion de Chantier & Matrice PSS
                     </h1>
                     <p class="text-slate-400 text-xs mt-0.5">
-                        Gestion des informations générales et analyse croisée des risques.
+                        Saisie des informations générales et génération de l'analyse des risques en temps réel.
                     </p>
                 </div>
-                <nav class="flex bg-slate-800 p-1 rounded-lg border border-slate-700">
-                    <button onclick="switchTab('tab-infos')" id="btn-tab-infos" class="px-4 py-2 text-xs font-medium rounded-md cursor-pointer transition-all bg-indigo-600 text-white shadow-sm">
-                        📋 Informations Générales
+                <div>
+                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-500 cursor-pointer transition-all">
+                        🖨️ Imprimer le Dossier / PDF
                     </button>
-                    <button onclick="switchTab('tab-matrice')" id="btn-tab-matrice" class="px-4 py-2 text-xs font-medium rounded-md cursor-pointer transition-all text-slate-400 hover:text-white">
-                        🛡️ Matrice des Risques & PSS
-                    </button>
-                </nav>
+                </div>
             </div>
         </div>
     </header>
 
-    <main class="flex-grow max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 w-full print-full-width">
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 w-full print-full-width space-y-8">
         
-        <section id="tab-content-infos" class="print-section space-y-6">
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-                <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-5 no-print">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">Fiche de Renseignements Généraux</h2>
-                        <p class="text-xs text-slate-500">Renseignez les données administratives et contextuelles du chantier avant la visite.</p>
-                    </div>
-                    <div class="flex gap-2">
-                        <input type="date" id="info-date-visite" value="2026-05-20" class="text-xs border border-slate-300 rounded-lg p-2 bg-slate-50 font-medium focus:outline-indigo-500">
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 print-full-width">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-600 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                📝 1. Informations Générales du Chantier
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Date de la visite</label>
+                    <input type="date" value="2026-05-20" class="w-full text-sm border border-slate-300 rounded-lg p-2 bg-slate-50 focus:bg-white focus:outline-indigo-500">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Adresse du chantier</label>
+                    <input type="text" placeholder="Adresse complète..." class="w-full text-sm border border-slate-300 rounded-lg p-2 bg-slate-50 focus:bg-white focus:outline-indigo-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Descriptif du chantier (Texte libre)</label>
+                    <textarea rows="3" placeholder="Description générale des travaux..." class="w-full text-sm border border-slate-300 rounded-lg p-2 bg-slate-50 focus:bg-white focus:outline-indigo-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Description de l'environnement</label>
+                    <textarea rows="3" placeholder="Mitoyenneté, voirie, contraintes particulières..." class="w-full text-sm border border-slate-300 rounded-lg p-2 bg-slate-50 focus:bg-white focus:outline-indigo-500"></textarea>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200 no-print">
+                <div>
+                    <span class="block text-xs font-semibold text-slate-700 mb-2">Type de Travaux</span>
+                    <div class="space-y-1 text-xs">
+                        <label class="flex items-center gap-2"><input type="checkbox"> Construction</label>
+                        <label class="flex items-center gap-2"><input type="checkbox"> Rénovation</label>
+                        <label class="flex items-center gap-2"><input type="checkbox"> Extension</label>
+                        <label class="flex items-center gap-2"><input type="checkbox"> Démolition</label>
                     </div>
                 </div>
-                
-                <div class="hidden print:block text-right text-xs font-bold mb-4">
-                    Date de la visite : <span id="print-date">2026-05-20</span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="space-y-4 border border-slate-100 rounded-xl p-4 bg-slate-50/50">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5">📍 Identification du Chantier</h3>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Adresse complète du chantier</label>
-                            <textarea id="info-adresse" rows="2" placeholder="Ex: 45 Rue de la Station..." class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white focus:outline-indigo-500"></textarea>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Descriptif du chantier (Texte libre)</label>
-                            <textarea id="info-descriptif" rows="3" placeholder="Description globale..." class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white focus:outline-indigo-500"></textarea>
-                        </div>
-                    </div>
-
-                    <div class="space-y-4 border border-slate-100 rounded-xl p-4 bg-slate-50/50">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5">🌍 Environnement & Géolocalisation</h3>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Description de l'environnement périphérique</label>
-                            <textarea id="info-environnement" rows="2" placeholder="Ex: Zone résidentielle dense..." class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white focus:outline-indigo-500"></textarea>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Lien de géolocalisation (Via Michelin / Maps)</label>
-                            <input type="text" id="info-geoloc" placeholder="Insérer l'URL de l'itinéraire" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white focus:outline-indigo-500">
-                        </div>
+                <div>
+                    <span class="block text-xs font-semibold text-slate-700 mb-2">Destination</span>
+                    <div class="space-y-1 text-xs">
+                        <label class="flex items-center gap-2"><input type="checkbox"> Résidentielle</label>
+                        <label class="flex items-center gap-2"><input type="checkbox"> Commerciale</label>
+                        <label class="flex items-center gap-2"><input type="checkbox"> Industrielle</label>
+                        <label class="flex items-center gap-2"><input type="checkbox"> Infrastructure / Etab. public</label>
                     </div>
                 </div>
-
-                <div class="mt-6 border border-slate-100 rounded-xl p-4 bg-slate-50/50">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-4 flex items-center gap-1.5">👥 Intervenants Clés & Acteurs du Chantier</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-white border border-slate-200 rounded-lg p-3">
-                            <span class="text-[11px] font-bold text-slate-900 block mb-2 border-b border-slate-100 pb-1">Maître d’Ouvrage</span>
-                            <input type="text" id="interv-moa-nom" placeholder="Nom / Société" class="w-full text-xs border border-slate-200 rounded-md p-1.5 mb-1.5">
-                            <input type="text" id="interv-moa-contact" placeholder="Contact (Tél / Mail)" class="w-full text-xs border border-slate-200 rounded-md p-1.5">
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-lg p-3">
-                            <span class="text-[11px] font-bold text-slate-900 block mb-2 border-b border-slate-100 pb-1">Maître d’Œuvre</span>
-                            <input type="text" id="interv-moe-nom" placeholder="Nom / Bureau" class="w-full text-xs border border-slate-200 rounded-md p-1.5 mb-1.5">
-                            <input type="text" id="interv-moe-contact" placeholder="Contact (Tél / Mail)" class="w-full text-xs border border-slate-200 rounded-md p-1.5">
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-lg p-3">
-                            <span class="text-[11px] font-bold text-slate-900 block mb-2 border-b border-slate-100 pb-1">Coordinateur Sécurité (SPS)</span>
-                            <input type="text" id="interv-sps-nom" placeholder="Nom du Coordinateur" class="w-full text-xs border border-slate-200 rounded-md p-1.5 mb-1.5">
-                            <input type="text" id="interv-sps-contact" placeholder="Contact (Tél / Mail)" class="w-full text-xs border border-slate-200 rounded-md p-1.5">
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-lg p-3">
-                            <span class="text-[11px] font-bold text-slate-900 block mb-2 border-b border-slate-100 pb-1">Entreprise Principale</span>
-                            <input type="text" id="interv-ent-nom" placeholder="Raison Sociale" class="w-full text-xs border border-slate-200 rounded-md p-1.5 mb-1.5">
-                            <input type="text" id="interv-ent-contact" placeholder="Contact Chantier" class="w-full text-xs border border-slate-200 rounded-md p-1.5">
-                        </div>
+                <div>
+                    <span class="block text-xs font-semibold text-slate-700 mb-2">Phases actives du chantier</span>
+                    <div class="space-y-1 text-xs">
+                        <label class="flex items-center gap-2"><input type="checkbox" checked> Gros œuvre / Fondations</label>
+                        <label class="flex items-center gap-2"><input type="checkbox"> Toiture / Charpente</label>
+                        <label class="flex items-center gap-2"><input type="checkbox"> Menuiseries Ext/Int</label>
+                        <label class="flex items-center gap-2"><input type="checkbox"> Techniques (Elec/HVAC)</label>
                     </div>
                 </div>
+            </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-                    <div class="border border-slate-100 rounded-xl p-4 bg-slate-50/50">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-3">🧱 Description & Nature des Travaux</h3>
-                        <div id="nature-travaux-container" class="space-y-2 text-xs bg-white border border-slate-200 rounded-lg p-3">
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Construction" class="rounded text-indigo-600"> Construction Résidentielle</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Rénovation" class="rounded text-indigo-600"> Rénovation / Transformation</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Extension" class="rounded text-indigo-600"> Extension / Agrandissement</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Démolition" class="rounded text-indigo-600"> Démolition structurelle</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Commerciale" class="rounded text-indigo-600"> Bâtiment Commercial / Bureau</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Industrielle" class="rounded text-indigo-600"> Bâtiment Industriel / Hall</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Infrastructure" class="rounded text-indigo-600"> Ouvrage d'Infrastructure / Génie Civil</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Etablissement public" class="rounded text-indigo-600"> Établissement Public (ERP)</label>
-                        </div>
-                    </div>
-
-                    <div class="border border-slate-100 rounded-xl p-4 bg-slate-50/50">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-3">👷 Activités Sous-traitants présentes</h3>
-                        <div id="sous-traitants-container" class="space-y-1.5 text-xs bg-white border border-slate-200 rounded-lg p-3 max-h-56 overflow-y-auto custom-scrollbar">
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Gros œuvre - fondations" class="rounded text-indigo-600"> Gros œuvre - fondations</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Gros œuvre - maçonnerie" class="rounded text-indigo-600"> Gros œuvre - maçonnerie</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Toiture Charpente" class="rounded text-indigo-600"> Toiture Charpente</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Toiture couverture" class="rounded text-indigo-600"> Toiture couverture</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Menuiserie intérieure" class="rounded text-indigo-600"> Menuiserie intérieure</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Menuiserie extérieure" class="rounded text-indigo-600"> Menuiserie extérieure</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Techniques Electriques" class="rounded text-indigo-600"> Techniques Électriques</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Techniques HVAC-Sanitaires" class="rounded text-indigo-600"> Techniques HVAC-Sanitaires</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Plaques et enduits" class="rounded text-indigo-600"> Plaques et enduits</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-field="Chape et carrelages" class="rounded text-indigo-600"> Chape et carrelages</label>
-                        </div>
-                    </div>
-
-                    <div class="border border-slate-100 rounded-xl p-4 bg-slate-50/50">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-3">📅 Phase actuelle des Travaux</h3>
-                        <div id="phase-travaux-container" class="space-y-2 text-xs bg-white border border-slate-200 rounded-lg p-3">
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="phase" data-field="Gros œuvre" class="text-indigo-600"> Gros œuvre / Terrassement</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="phase" data-field="Toiture" class="text-indigo-600"> Érection Toiture / Clos et Couvert</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="phase" data-field="Menuiserie" class="text-indigo-600"> Menuiserie (Châssis et Pose)</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="phase" data-field="Techniques Electricitques" class="text-indigo-600"> Techniques Électriques</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="phase" data-field="Techniques HVAC-Sanitaires" class="text-indigo-600"> Techniques HVAC-Sanitaires</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="phase" data-field="Plaques et enduits" class="text-indigo-600"> Plaques, Plafonnerie et enduits</label>
-                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="phase" data-field="Chape et carrelages" class="text-indigo-600"> Chape et carrelages finis</label>
-                        </div>
-                    </div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">👥 Intervenants du Projet</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div class="border border-slate-200 p-3 rounded-lg bg-slate-50/50">
+                    <span class="block text-xs font-bold text-slate-700 mb-2">Maître d'Ouvrage</span>
+                    <input type="text" placeholder="Nom" class="w-full text-xs border border-slate-300 rounded mb-1 p-1 bg-white">
+                    <input type="text" placeholder="Contact/Tél" class="w-full text-xs border border-slate-300 rounded p-1 bg-white">
                 </div>
-
-                <div class="mt-6 border border-slate-100 rounded-xl p-4 bg-rose-50/40 border-dashed">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-rose-700 mb-3 flex items-center gap-1.5">🚨 Liste des Contacts d'URGENCE Liés au Chantier</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="bg-white border border-slate-200 rounded-lg p-3">
-                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Commissariat de proximité</label>
-                            <input type="text" id="urg-police" placeholder="Adresse et téléphone" class="w-full text-xs border border-slate-200 rounded p-1.5">
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-lg p-3">
-                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Médecin / Généraliste proche</label>
-                            <input type="text" id="urg-medecin" placeholder="Cabinet médical" class="w-full text-xs border border-slate-200 rounded p-1.5">
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-lg p-3">
-                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Hôpital / Urgences (SMUR)</label>
-                            <input type="text" id="urg-hopital" placeholder="Centre hospitalier" class="w-full text-xs border border-slate-200 rounded p-1.5">
-                        </div>
-                    </div>
+                <div class="border border-slate-200 p-3 rounded-lg bg-slate-50/50">
+                    <span class="block text-xs font-bold text-slate-700 mb-2">Maître d'Œuvre</span>
+                    <input type="text" placeholder="Nom" class="w-full text-xs border border-slate-300 rounded mb-1 p-1 bg-white">
+                    <input type="text" placeholder="Contact/Tél" class="w-full text-xs border border-slate-300 rounded p-1 bg-white">
                 </div>
+                <div class="border border-slate-200 p-3 rounded-lg bg-slate-50/50">
+                    <span class="block text-xs font-bold text-slate-700 mb-2">Coord. Sécurité (SPS)</span>
+                    <input type="text" placeholder="Nom" class="w-full text-xs border border-slate-300 rounded mb-1 p-1 bg-white">
+                    <input type="text" placeholder="Contact/Tél" class="w-full text-xs border border-slate-300 rounded p-1 bg-white">
+                </div>
+                <div class="border border-slate-200 p-3 rounded-lg bg-slate-50/50">
+                    <span class="block text-xs font-bold text-slate-700 mb-2">Entreprise Principale</span>
+                    <input type="text" placeholder="Nom" class="w-full text-xs border border-slate-300 rounded mb-1 p-1 bg-white">
+                    <input type="text" placeholder="Contact/Tél" class="w-full text-xs border border-slate-300 rounded p-1 bg-white">
+                </div>
+            </div>
 
-                <div class="mt-6 flex justify-end no-print">
-                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-slate-700 cursor-pointer">
-                        🖨️ Imprimer la Fiche Générale
-                    </button>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-3">🚨 Contacts d'Urgence Proches</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Commissariat de proximité</label>
+                    <input type="text" placeholder="Adresse et téléphone..." class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Médecin Généraliste proche</label>
+                    <input type="text" placeholder="Nom et numéro..." class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Hôpital de référence</label>
+                    <input type="text" placeholder="Nom, service urgences et Tél..." class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-slate-50">
                 </div>
             </div>
         </section>
 
-        <section id="tab-content-matrice" class="hidden print-section space-y-6">
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 no-print">
-                <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-4 flex items-center gap-1.5">
-                    🔍 Outils de Sélection et Localisation des Risques
-                </h2>
-                
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="relative">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">
-                            1. Activités Générales (<span id="count-main">0</span> sélectionnée(s)) :
-                        </label>
-                        <div class="border border-slate-300 rounded-lg bg-slate-50 p-2 max-h-64 overflow-y-auto custom-scrollbar space-y-1" id="main-dropdown"></div>
-                        <div class="flex gap-2 mt-1.5 justify-end">
-                            <button onclick="toggleAllMain(true)" class="text-[10px] text-indigo-600 hover:underline font-medium cursor-pointer">Tout cocher</button>
-                            <span class="text-[10px] text-slate-300">|</span>
-                            <button onclick="toggleAllMain(false)" class="text-[10px] text-slate-500 hover:underline font-medium cursor-pointer">Tout décocher</button>
-                        </div>
-                    </div>
-
-                    <div class="relative">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">
-                            2. Activités Sources Associées (<span id="count-source">0</span> sélectionnée(s)) :
-                        </label>
-                        <div class="border border-slate-300 rounded-lg bg-slate-50 p-2 max-h-64 overflow-y-auto custom-scrollbar space-y-1" id="source-dropdown">
-                            <div class="text-xs text-slate-400 italic p-1 text-center">Veuillez cocher au moins une activité générale à gauche.</div>
-                        </div>
-                        <div class="flex gap-2 mt-1.5 justify-end" id="source-actions" style="display: none;">
-                            <button onclick="toggleAllSource(true)" class="text-[10px] text-emerald-600 hover:underline font-medium cursor-pointer">Tout cocher</button>
-                            <span class="text-[10px] text-slate-300">|</span>
-                            <button onclick="toggleAllSource(false)" class="text-[10px] text-slate-500 hover:underline font-medium cursor-pointer">Tout décocher</button>
-                        </div>
-                    </div>
-
-                    <div class="relative flex flex-col">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">
-                            3. Recherche Risque (<span id="count-risks">0</span> coché(s)) :
-                        </label>
-                        <div class="relative mb-2">
-                            <input type="text" id="risk-search-input" oninput="filterRiskList()" placeholder="Saisir un risque (ex: Chute, Électrocution...)" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white focus:outline-indigo-500">
-                            <span class="absolute right-2.5 top-2.5 text-xs opacity-40">🔍</span>
-                        </div>
-                        <div class="border border-slate-300 rounded-lg bg-slate-50 p-2 max-h-48 overflow-y-auto custom-scrollbar space-y-1 flex-grow" id="risk-multichoice-list"></div>
-                        <div class="flex gap-2 mt-1.5 justify-end">
-                            <button onclick="clearRiskSelection()" class="text-[10px] text-rose-600 hover:underline font-medium cursor-pointer">Réinitialiser les risques</button>
-                        </div>
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 no-print">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-600 mb-4 flex items-center gap-1.5">
+                🔍 2. Outils de Filtrage & Sélection des Risques PSS
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Activités Générales (<span id="count-main">0</span>) :
+                    </label>
+                    <div class="border border-slate-300 rounded-lg bg-slate-50 p-2 max-h-64 overflow-y-auto custom-scrollbar space-y-1" id="main-dropdown"></div>
+                    <div class="flex gap-2 mt-1.5 justify-end">
+                        <button onclick="toggleAllMain(true)" class="text-[10px] text-indigo-600 hover:underline font-medium cursor-pointer">Tout cocher</button>
+                        <span class="text-[10px] text-slate-300">|</span>
+                        <button onclick="toggleAllMain(false)" class="text-[10px] text-slate-500 hover:underline font-medium cursor-pointer">Tout décocher</button>
                     </div>
                 </div>
 
-                <div id="risk-location-box" class="hidden mt-4 pt-3 border-t border-dashed border-slate-200">
-                    <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">📍 Emplacement des risques sélectionnés :</div>
-                    <div id="risk-locations-container" class="flex flex-wrap gap-2"></div>
-                </div>
-            </div>
-
-            <div id="empty-state" class="text-center py-16 bg-white rounded-xl border border-slate-200 shadow-sm no-print">
-                <div class="text-4xl mb-3">📊</div>
-                <h3 class="text-sm font-semibold text-slate-900">Aucune donnée à afficher</h3>
-                <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Utilisez les filtres d'activités ou cochez des risques pour générer dynamiquement votre tableau PSS.</p>
-            </div>
-
-            <div id="results-section" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-full-width">
-                <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
-                    <div>
-                        <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Génération en temps réel</div>
-                        <h3 class="text-base font-bold text-slate-900 mt-0.5">Matrice d'analyse des risques personnalisée</h3>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Activités Sources Associées (<span id="count-source">0</span>) :
+                    </label>
+                    <div class="border border-slate-300 rounded-lg bg-slate-50 p-2 max-h-64 overflow-y-auto custom-scrollbar space-y-1" id="source-dropdown">
+                        <div class="text-xs text-slate-400 italic p-1 text-center">Cochez au moins une activité générale.</div>
                     </div>
-                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-500 cursor-pointer transition-all">
-                        🖨️ Exporter la sélection / Imprimer en PDF
-                    </button>
+                    <div class="flex gap-2 mt-1.5 justify-end" id="source-actions" style="display: none;">
+                        <button onclick="toggleAllSource(true)" class="text-[10px] text-emerald-600 hover:underline font-medium cursor-pointer">Tout cocher</button>
+                        <span class="text-[10px] text-slate-300">|</span>
+                        <button onclick="toggleAllSource(false)" class="text-[10px] text-slate-500 hover:underline font-medium cursor-pointer">Tout décocher</button>
+                    </div>
                 </div>
 
-                <div class="overflow-x-auto print-full-width">
-                    <table class="w-full text-left border-collapse min-w-[900px] print-full-width">
-                        <thead>
-                            <tr class="bg-slate-900 text-white text-xs font-semibold uppercase tracking-wider print:bg-slate-100 print:text-black">
-                                <th class="p-3 border-r border-slate-700 w-[15%]">Activité</th>
-                                <th class="p-3 border-r border-slate-700 w-[20%]">Activité Source</th>
-                                <th class="p-3 border-r border-slate-700 w-[20%]">Risque</th>
-                                <th class="p-3 border-r border-slate-700 w-[25%]">Mesure de Prévention (PSS)</th>
-                                <th class="p-3 w-[20%]">Contrôle & Vérification</th>
-                            </tr>
-                        </thead>
-                        <tbody id="table-body" class="divide-y divide-slate-200 text-xs sm:text-sm text-slate-700"></tbody>
-                    </table>
+                <div class="flex flex-col">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Recherche par Risques Spécifiques (<span id="count-risks">0</span>) :
+                    </label>
+                    <div class="relative mb-2">
+                        <input type="text" id="risk-search-input" oninput="filterRiskList()" placeholder="Saisir un risque (ex: Chute, Effondrement...)" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white focus:outline-indigo-500">
+                    </div>
+                    <div class="border border-slate-300 rounded-lg bg-slate-50 p-2 max-h-48 overflow-y-auto custom-scrollbar space-y-1 flex-grow" id="risk-multichoice-list"></div>
+                    <div class="flex gap-2 mt-1.5 justify-end">
+                        <button onclick="clearRiskSelection()" class="text-[10px] text-rose-600 hover:underline font-medium cursor-pointer">Réinitialiser les risques</button>
+                    </div>
                 </div>
             </div>
         </section>
+
+        <div id="empty-state" class="text-center py-12 bg-white rounded-xl border border-slate-200 shadow-sm no-print">
+            <div class="text-3xl mb-2">📊</div>
+            <h3 class="text-xs font-semibold text-slate-900">Aucun risque sélectionné</h3>
+            <p class="text-[11px] text-slate-500 mt-1 max-w-xs mx-auto">Utilisez les filtres ci-dessus pour générer dynamiquement votre Matrice PSS personnalisée.</p>
+        </div>
+
+        <div id="results-section" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-full-width">
+            <div class="p-4 bg-slate-50 border-b border-slate-200 no-print">
+                <h3 class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Génération en temps réel</h3>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">Matrice d'Analyse des Risques Intégrée</p>
+            </div>
+
+            <div class="overflow-x-auto print-full-width">
+                <table class="w-full text-left border-collapse min-w-[800px] print-full-width">
+                    <thead>
+                        <tr class="bg-slate-900 text-white text-xs font-semibold uppercase tracking-wider print:bg-slate-100 print:text-black">
+                            <th class="p-3 border-r border-slate-700 w-[15%]">Activité Générale</th>
+                            <th class="p-3 border-r border-slate-700 w-[20%]">Activité Source</th>
+                            <th class="p-3 border-r border-slate-700 w-[20%]">Risque Identifié</th>
+                            <th class="p-3 border-r border-slate-700 w-[25%]">Mesures de Prévention (PSS)</th>
+                            <th class="p-3 w-[20%]">Contrôles & Vérifications</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body" class="divide-y divide-slate-200 text-xs text-slate-700">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
     </main>
 
-    <footer class="bg-white border-t border-slate-200 py-3 mt-auto no-print">
-        <div class="max-w-7xl mx-auto px-4 text-center text-[11px] text-slate-500 sm:px-6 lg:px-8">
-            Plateforme Harmonisée PSS &bull; Base de données complète intégrée (293 entrées).
-        </div>
+    <footer class="bg-white border-t border-slate-200 py-3 mt-auto no-print text-center text-[10px] text-slate-500">
+        Matrice Prévention Santé Sécurité - Application Métier Intégrée.
     </footer>
 
     <script>
-        // DONNÉES DE CONFIGURATION ET AUTO-COCHAGE INITIAL (Excel)
-        const excelPrefill = {
-            natureTravaux: ["Construction", "Rénovation", "Extension", "Démolition"],
-            sousTraitants: ["Gros œuvre - fondations", "Gros œuvre - maçonnerie", "Toiture Charpente", "Toiture couverture", "Menuiserie intérieure", "Menuiserie extérieure", "Techniques Electriques", "Techniques HVAC-Sanitaires", "Plaques et enduits", "Chape et carrelages"],
-            phaseActuelle: "Gros œuvre"
-        };
-
-        function applyExcelPrefill() {
-            excelPrefill.natureTravaux.forEach(field => {
-                const cb = document.querySelector(`#nature-travaux-container input[data-field="${field}"]`);
-                if(cb) cb.checked = true;
-            });
-            excelPrefill.sousTraitants.forEach(field => {
-                const cb = document.querySelector(`#sous-traitants-container input[data-field="${field}"]`);
-                if(cb) cb.checked = true;
-            });
-            const rb = document.querySelector(`#phase-travaux-container input[data-field="${excelPrefill.phaseActuelle}"]`);
-            if(rb) rb.checked = true;
-        }
-
-        function switchTab(tabId) {
-            const contentInfos = document.getElementById('tab-content-infos');
-            const contentMatrice = document.getElementById('tab-content-matrice');
-            const btnInfos = document.getElementById('btn-tab-infos');
-            const btnMatrice = document.getElementById('btn-tab-matrice');
-
-            if (tabId === 'tab-infos') {
-                contentInfos.classList.remove('hidden');
-                contentMatrice.classList.add('hidden');
-                btnInfos.className = "px-4 py-2 text-xs font-medium rounded-md cursor-pointer transition-all bg-indigo-600 text-white shadow-sm";
-                btnMatrice.className = "px-4 py-2 text-xs font-medium rounded-md cursor-pointer transition-all text-slate-400 hover:text-white";
-            } else {
-                contentInfos.classList.add('hidden');
-                contentMatrice.classList.remove('hidden');
-                btnInfos.className = "px-4 py-2 text-xs font-medium rounded-md cursor-pointer transition-all text-slate-400 hover:text-white";
-                btnMatrice.className = "px-4 py-2 text-xs font-medium rounded-md cursor-pointer transition-all bg-indigo-600 text-white shadow-sm";
-            }
-        }
-
-        document.getElementById('info-date-visite').addEventListener('input', function() {
-            document.getElementById('print-date').textContent = this.value;
-        });
-
-        // BASE DE DONNÉES INTEGRALE (293 ENTRÉES DU FICHIER PSS.TXT)
+        // Base de connaissances extraite des données métiers
         const database = {
             "gros_oeuvre": {
                 label: "Gros Œuvre",
                 sources: {
-                    "inst_chantier": {
-                        label: "Installation de chantier",
-                        items: [
-                            { risque: "Chute de plain-pied", mesures: "Maintenir les accès dégagés, assurer le nettoyage régulier et mettre en place un balisage adapté.", controles: "Contrôle quotidien des circulations, vérification du rangement et de l’éclairage." },
-                            { risque: "Circulation engins/piétons", mesures: "Mettre en place un plan de circulation séparant les zones piétons et engins.", controles: "Vérification du balisage, contrôle des voies de circulation et respect des consignes." }
-                        ]
-                    },
-                    "terrassement": {
-                        label: "Terrassement",
-                        items: [
-                            { risque: "Effondrement de fouille", mesures: "Prévoir blindage ou talutage des fouilles selon la profondeur et la nature du terrain.", controles: "Contrôle quotidien des parois et inspection après intempéries." },
-                            { risque: "Réseaux enterrés", mesures: "Réaliser les DICT et localiser les réseaux avant terrassement.", controles: "Vérification des plans réseaux et contrôle du marquage au sol." },
-                            { risque: "Renversement engin", mesures: "Utiliser des engins adaptés au terrain et respecter les charges admissibles.", controles: "Contrôle de stabilité des sols et vérification autorisations conducteurs." }
-                        ]
-                    },
-                    "fouilles": {
-                        label: "Fouilles",
-                        items: [
-                            { risque: "Chute dans excavation", mesures: "Installer garde-corps et accès sécurisés autour des fouilles.", controles: "Contrôle des protections collectives et accès sécurisés." }
-                        ]
-                    },
-                    "coffrage": {
-                        label: "Coffrage",
-                        items: [
-                            { risque: "Chute de hauteur", mesures: "Installer garde-corps, lignes de vie et équipements antichute.", controles: "Vérification quotidienne des protections et du port du harnais." },
-                            { risque: "Effondrement coffrage", mesures: "Vérifier la stabilité des coffrages avant bétonnage.", controles: "Inspection technique des coffrages avant mise en charge." }
-                        ]
-                    },
-                    "ferraillage": {
-                        label: "Ferraillage",
-                        items: [
-                            { risque: "Coupures", mesures: "Utiliser des protections adaptées et ranger correctement les matériaux coupants.", controles: "Contrôle du port des gants et du rangement chantier." },
-                            { risque: "TMS", mesures: "Limiter les manutentions manuelles et utiliser des aides mécaniques.", controles: "Contrôle des postes de travail et des manutentions répétitives." }
-                        ]
-                    },
-                    "betonnage": {
-                        label: "Bétonnage",
-                        items: [
-                            { risque: "Projection béton", mesures: "Porter les protections adaptées lors du bétonnage.", controles: "Vérification du port des lunettes, gants et protections faciales." },
-                            { risque: "Rupture flexible pompe", mesures: "Contrôler les flexibles avant utilisation et sécuriser la zone de pompage.", controles: "Inspection des flexibles et contrôle de la zone interdite." }
-                        ]
-                    },
-                    "maconnerie": {
-                        label: "Maçonnerie",
-                        items: [
-                            { risque: "Chute de matériaux", mesures: "Installer filets, plinthes et organiser le stockage sécurisé des matériaux.", controles: "Vérification des zones de stockage et protections périphériques." },
-                            { risque: "Utilisation disqueuse", mesures: "Utiliser des disqueuses équipées de carters de protection conformes.", controles: "Contrôle de l’état des disques et des protections." }
-                        ]
-                    },
-                    "dallage": {
-                        label: "Dallage",
-                        items: [
-                            { risque: "Contact ciment", mesures: "Éviter le contact direct avec le ciment et prévoir des moyens de lavage.", controles: "Vérification du port des gants et présence d’eau de rinçage." }
-                        ]
-                    },
-                    "trav_haut": {
-                        label: "Travail en hauteur",
-                        items: [
-                            { risque: "Chute de hauteur", mesures: "Mettre en place des protections collectives et individuelles adaptées.", controles: "Contrôle des échafaudages, garde-corps et harnais." }
-                        ]
-                    },
-                    "echafaudage": {
-                        label: "Échafaudage",
-                        items: [
-                            { risque: "Effondrement", mesures: "Stabiliser les structures provisoires et contrôler les appuis.", controles: "Inspection quotidienne des structures et supports." },
-                            { risque: "Chute d’objet", mesures: "Sécuriser les travaux en hauteur et baliser les zones inférieures.", controles: "Contrôle des filets, plinthes et zones interdites." }
-                        ]
-                    },
-                    "levage": {
-                        label: "Levage",
-                        items: [
-                            { risque: "Chute de charge", mesures: "Vérifier les accessoires de levage et interdire l’accès sous charge.", controles: "Contrôle des élingues et vérification des zones de sécurité." },
-                            { risque: "Heurt par charge", mesures: "Organiser les manœuvres de levage avec chef de manœuvre.", controles: "Contrôle du balisage et des procédures de levage." }
-                        ]
-                    },
-                    "engins_ch": {
-                        label: "Engins chantier",
-                        items: [
-                            { risque: "Angle mort", mesures: "Prévoir une aide à la manœuvre et alarmes de recul.", controles: "Vérification des alarmes et présence d’un signaleur." },
-                            { risque: "Collision", mesures: "Définir des voies de circulation claires et sécurisées.", controles: "Contrôle circulation chantier et signalisation." }
-                        ]
-                    },
-                    "electricite": {
-                        label: "Électricité",
-                        items: [
-                            { risque: "Contact direct", mesures: "Consigner les installations électriques avant intervention.", controles: "Vérification absence tension et consignation." },
-                            { risque: "Câble endommagé", mesures: "Contrôler régulièrement l’état des câbles électriques.", controles: "Inspection visuelle quotidienne des câbles et prises." }
-                        ]
-                    },
-                    "decoupe_beton": {
-                        label: "Découpe béton",
-                        items: [
-                            { risque: "Poussières silice", mesures: "Limiter l’émission de poussières par aspiration ou arrosage.", controles: "Contrôle de l’arrosage et du port des masques adaptés." }
-                        ]
-                    },
-                    "marteau_piqueur": {
-                        label: "Marteau-piqueur",
-                        items: [
-                            { risque: "Bruit", mesures: "Réduire l’exposition au bruit et fournir des protections auditives.", controles: "Contrôle du port des protections auditives." },
-                            { risque: "Vibrations", mesures: "Limiter le temps d’utilisation des outils vibrants.", controles: "Vérification durée d’exposition aux vibrations." }
-                        ]
-                    }
+                    "inst_chantier": { label: "Installation de chantier", items: [{ risque: "Chute de plain-pied", mesures: "Maintenir les accès dégagés, assurer le nettoyage régulier et mettre en place un balisage adapté.", controles: "Contrôle quotidien des circulations, vérification du rangement et de l’éclairage." }, { risque: "Circulation engins/piétons", mesures: "Mettre en place un plan de circulation séparant les zones piétons et engins.", controles: "Vérification du balisage, contrôle des voies de circulation et respect des consignes." }] },
+                    "terrassement": { label: "Terrassement", items: [{ risque: "Effondrement de fouille", mesures: "Prévoir blindage ou talutage des fouilles selon la profondeur et la nature du terrain.", controles: "Contrôle quotidien des parois et inspection après intempéries." }, { risque: "Réseaux enterrés", mesures: "Réaliser les DICT et localiser les réseaux avant terrassement.", controles: "Vérification des plans réseaux et contrôle du marquage au sol." }] },
+                    "fouilles": { label: "Fouilles", items: [{ risque: "Chute dans excavation", mesures: "Installer garde-corps et accès sécurisés autour des fouilles.", controles: "Contrôle des protections collectives et accès sécurisés." }] },
+                    "coffrage": { label: "Coffrage", items: [{ risque: "Chute de hauteur", mesures: "Installer garde-corps, lignes de vie et équipements antichute.", controles: "Vérification quotidienne des protections et du port du harnais." }] }
                 }
             },
-            "toiture": {
-                label: "Toiture",
+            "hauteur_chute": {
+                label: "Hauteur de chute",
                 sources: {
-                    "charpente_bois": {
-                        label: "Charpente bois",
-                        items: [
-                            { risque: "Chute de hauteur", mesures: "Mettre en place des filets de recueil et lignes de vie avant intervention.", controles: "Vérification de la tension des filets et conformité des ancrages." },
-                            { risque: "Chute d’éléments de charpente", mesures: "Élinguer soigneusement les fermettes et stabiliser immédiatement après pose.", controles: "Contrôle du plan de levage et des contreventements provisoires." }
-                        ]
-                    },
-                    "couverture_tuiles": {
-                        label: "Couverture tuiles / ardoises",
-                        items: [
-                            { risque: "Chute à travers les plaques / voliges", mesures: "Utiliser des chemins de circulation étanches et sécurisés sur les liteaux.", controles: "Vérification visuelle de la solidité des supports avant appui." },
-                            { risque: "Glissade sur plan incliné", mesures: "Porter des chaussures de sécurité antidérapantes et utiliser un harnais connecté.", controles: "Contrôle du port des EPI et de la météo (interdiction si gel/pluie forte)." }
-                        ]
-                    },
-                    "etancheite_chalumeau": {
-                        label: "Étanchéité au chalumeau",
-                        items: [
-                            { risque: "Incendie / Brûlure", mesures: "Disposer d’extincteurs à proximité immédiate et nettoyer la zone de travail.", controles: "Vérification de la validité des extincteurs et ronde de contrôle après travaux." },
-                            { risque: "Inhalation de fumées toxiques", mesures: "Privilégier le travail en zone ventilée ou porter un masque de protection adapté.", controles: "Contrôle de l’adéquation des masques respiratoires utilisés." }
-                        ]
-                    },
-                    "isolation_toiture": {
-                        label: "Isolation de toiture",
-                        items: [
-                            { risque: "Irritation par fibres de verre/roche", mesures: "Mettre à disposition des combinaisons jetables, gants et masques FFP2.", controles: "Vérification du port effectif des EPI par les opérateurs." }
-                        ]
-                    },
-                    "zinguerie_soudure": {
-                        label: "Zinguerie et soudure plomb/étain",
-                        items: [
-                            { risque: "Brûlure par projections", mesures: "Porter des gants en cuir ignifugé et des lunettes de protection teintées.", controles: "Vérification de l’état des gants et des écrans faciaux." }
-                        ]
-                    }
+                    "bord_dalle": { label: "Travail en bord de dalle", items: [{ risque: "Chute de hauteur", mesures: "Installer des garde-corps, lignes de vie et protections collectives adaptées.", controles: "Vérification quotidienne des protections collectives et du port du harnais." }] },
+                    "toiture": { label: "Travail sur toiture", items: [{ risque: "Chute depuis toiture", mesures: "Sécuriser les travaux en toiture avec lignes de vie et accès contrôlés.", controles: "Contrôle des ancrages, accès toiture et conditions météo." }] },
+                    "tremies": { label: "Trémies et ouvertures", items: [{ risque: "Chute dans vide", mesures: "Installer des garde-corps périphériques et baliser les ouvertures.", controles: "Vérification des protections périphériques et du balisage." }] }
                 }
             },
-            "menuiserie": {
-                label: "Menuiserie",
-                sources: {
-                    "pose_chassis_ext": {
-                        label: "Pose de châssis extérieurs",
-                        items: [
-                            { risque: "Chute dans le vide", mesures: "Installer des garde-corps provisoires aux baies non équipées avant la pose.", controles: "Vérification de la fixation des protections collectives périphériques." },
-                            { risque: "Écrasement par basculement du châssis", mesures: "Utiliser des ventouses de levage mécaniques et arrimer les châssis stockés.", controles: "Contrôle de la conformité du matériel de manutention des vitrages." }
-                        ]
-                    },
-                    "menuiserie_int": {
-                        label: "Menuiserie intérieure (portes/cloisons)",
-                        items: [
-                            { risque: "Coupure par outils stationnaires/portatifs", mesures: "Vérifier la présence et l’efficacité des couteaux diviseurs et capots de protection.", controles: "Contrôle quotidien de l’état des machines et des protecteurs." },
-                            { risque: "Inhalation de poussières de bois", mesures: "Raccorder systématiquement les machines à un système d’aspiration fonctionnel.", controles: "Vérification du sac d’aspiration et du niveau d’encrassement des filtres." }
-                        ]
-                    },
-                    "manutention_panneaux": {
-                        label: "Manutention de panneaux lourds",
-                        items: [
-                            { risque: "Blessures dorsales / TMS", mesures: "Utiliser des chariots de transport de panneaux et privilégier la manutention à deux.", controles: "Vérification de la mise à disposition des aides à la manutention." }
-                        ]
-                    }
-                }
-            },
-            "techniques_electriques": {
-                label: "Techniques Électriques",
-                sources: {
-                    "incorporation_dalles": {
-                        label: "Incorporation dans les dalles",
-                        items: [
-                            { risque: "Chute de plain-pied sur ferraillage", mesures: "Baliser les zones de cheminement et sécuriser la marche sur le treillis soudé.", controles: "Contrôle visuel des zones de passage prioritaires." }
-                        ]
-                    },
-                    "rainurage_murs": {
-                        label: "Rainurage et saignées dans les murs",
-                        items: [
-                            { risque: "Projection de fragments / Poussières", mesures: "Utiliser une rainureuse avec carter d’aspiration et porter des lunettes étanches.", controles: "Contrôle du raccordement à l’aspirateur de classe M." }
-                        ]
-                    },
-                    "cablage_armoires": {
-                        label: "Câblage et raccordement d’armoires",
-                        items: [
-                            { risque: "Électrisation / Électrocution", mesures: "Travailler impérativement hors tension ou appliquer la procédure de consignation.", controles: "Vérification de la présence du cadenas de consignation et test VAT." },
-                            { risque: "Court-circuit / Arc électrique", mesures: "Utiliser de l’outillage isolé 1000V conforme à la norme EN 60900.", controles: "Contrôle de l’état de l’isolement des outils à main." }
-                        ]
-                    },
-                    "essais_mise_tension": {
-                        label: "Essais et mise sous tension",
-                        items: [
-                            { risque: "Accès de tiers à des zones dangereuses", mesures: "Verrouiller les locaux techniques et afficher une signalisation claire.", controles: "Vérification de la fermeture à clé des locaux électriques." }
-                        ]
-                    }
-                }
-            },
-            "techniques_hvac_sanitaires": {
-                label: "Techniques HVAC-Sanitaires",
-                sources: {
-                    "pose_conduits_ventilation": {
-                        label: "Pose de conduits de ventilation lourds",
-                        items: [
-                            { risque: "Chute de hauteur depuis PIRL/Échafaudage", mesures: "Utiliser des plateformes de travail sécurisées adaptées à la hauteur sous plafond.", controles: "Vérification du verrouillage des roues et des stabilisateurs de la PIRL." },
-                            { risque: "Écrasement des mains / Coincement", mesures: "Porter des gants de protection mécanique lors de l’assemblage des manchons.", controles: "Contrôle de la bonne utilisation des EPI par les équipes." }
-                        ]
-                    },
-                    "soudure_tuyauteries": {
-                        label: "Soudure et brasage des tuyauteries cuivre",
-                        items: [
-                            { risque: "Incendie provoqué par points chauds", mesures: "Établir un permis de feu et protéger les parois adjacentes par des écrans thermiques.", controles: "Vérification de la présence d’un extincteur à eau ou CO2 à moins de 3m." }
-                        ]
-                    },
-                    "manutention_chaudieres": {
-                        label: "Manutention de chaudières / PAC",
-                        items: [
-                            { risque: "Lumbago / Blessure par écrasement", mesures: "Mettre en œuvre des transpalettes, lève-charges ou sangles de transport adaptées.", controles: "Vérification du respect des limites de charge unitaire par opérateur." }
-                        ]
-                    },
-                    "essais_pression": {
-                        label: "Essais de mise sous pression des réseaux",
-                        items: [
-                            { risque: "Rupture de raccord / Projection violente", mesures: "Évacuer le personnel non indispensable de la zone pendant la montée en pression.", controles: "Vérification de la conformité du manomètre et purge des circuits." }
-                        ]
-                    }
-                }
-            },
-            "plaques_enduits": {
-                label: "Plaques et Enduits",
-                sources: {
-                    "montage_ossatures": {
-                        label: "Montage des ossatures métalliques",
-                        items: [
-                            { risque: "Coupure profonde par manipulation des profilés", mesures: "Manipuler les montants et rails avec des gants anticoupure d’indice minimum D.", controles: "Contrôle visuel du port des gants par les plaquistes." }
-                        ]
-                    },
-                    "pose_plaques_platre": {
-                        label: "Pose de plaques de plâtre (cloisons/plafonds)",
-                        items: [
-                            { risque: "TMS lié à la manutention répétitive", mesures: "Utiliser systématiquement un lève-plaque pour le montage des plafonds.", controles: "Vérification de la présence et du bon fonctionnement du lève-plaque." }
-                        ]
-                    },
-                    "poncage_enduits": {
-                        label: "Ponçage des enduits",
-                        items: [
-                            { risque: "Inhalation massive de poussières fines", mesures: "Porter un masque respiratoire jetable FFP2 et utiliser une ponceuse girafe aspirante.", controles: "Vérification de la filtration de l’aspirateur de chantier." }
-                        ]
-                    }
-                }
-            },
-            "chape_carrelages": {
-                label: "Chape et Carrelages",
-                sources: {
-                    "preparation_chape": {
-                        label: "Préparation et coulage de la chape",
-                        items: [
-                            { risque: "Brûlure dermatologique par contact ciment", mesures: "Porter des genouillères étanches, des vêtements longs et des gants adaptés.", controles: "Vérification des équipements de protection cutanée lors du talochage." }
-                        ]
-                    },
-                    "decoupe_carrelages": {
-                        label: "Découpe de carrelages / dalles",
-                        items: [
-                            { risque: "Projection de débris de faïence dans les yeux", mesures: "Porter des lunettes de protection à coques latérales lors de l’usage de la carrelette électrique.", controles: "Contrôle de l’intégrité visuelle des écrans de protection oculaire." }
-                        ]
-                    },
-                    "application_colles": {
-                        label: "Application des colles et résines",
-                        items: [
-                            { risque: "Inhalation de COV / Intoxication", mesures: "Assurer une ventilation naturelle efficace des locaux pendant la pose et le séchage.", controles: "Vérification de l’ouverture des ouvrants ou de l’extracteur d’air." }
-                        ]
-                    }
-                }
-            },
-            "impetrants": {
+            "impétrants": {
                 label: "Impétrants",
                 sources: {
-                    "recherche_reseaux": {
-                        label: "Recherche et localisation de réseaux",
-                        items: [
-                            { risque: "Contact électrique / Explosion gaz", mesures: "Consulter les DICT, réaliser un repérage par méthode douce (aspiratrice/manuelle).", controles: "Vérification de la présence des plans KLIM/DICT valides sur site." }
-                        ]
-                    },
-                    "excavation_proximite": {
-                        label: "Excavation à proximité immédiate",
-                        items: [
-                            { risque: "Arrachement de conduite ou câble", mesures: "Mettre en place un piquetage précis au sol et guider l’opérateur de la pelle mécanique.", controles: "Contrôle du respect du marquage couleur réglementaire des réseaux." }
-                        ]
-                    },
-                    "consignation_reseaux": {
-                        label: "Consignation de réseaux existants",
-                        items: [
-                            { risque: "Intervention sur réseau resté actif", mesures: "Obtenir l’attestation de coupure ou consignation signée par le concessionnaire.", controles: "Vérification de l’attestation avant toute autorisation d’attaquer les sols." }
-                        ]
-                    },
-                    "travail_manuel_fouille": {
-                        label: "Travail manuel en fouille",
-                        items: [
-                            { risque: "Contact accidentel réseau", mesures: "Baliser les zones sensibles et limiter les accès.", controles: "Contrôle signalisation et zones interdites." }
-                        ]
-                    },
-                    "conditions_meteo": {
-                        label: "Conditions météo défavorables",
-                        items: [
-                            { risque: "Mauvaise visibilité réseaux", mesures: "Marquer clairement les réseaux au sol avant travaux.", controles: "Vérification du marquage et plans disponibles." }
-                        ]
-                    },
-                    "coactivite_concessionnaires": {
-                        label: "Coactivité avec concessionnaires",
-                        items: [
-                            { risque: "Mauvaise coordination", mesures: "Organiser une réunion préalable avec les intervenants.", controles: "Contrôle coordination et diffusion consignes." }
-                        ]
-                    },
-                    "signalisation_insuffisante": {
-                        label: "Signalisation réseau insuffisante",
-                        items: [
-                            { risque: "Erreur excavation", mesures: "Utiliser les plans actualisés et méthodes adaptées.", controles: "Vérification procédures terrassement." }
-                        ]
-                    },
-                    "travaux_egouttage": {
-                        label: "Travaux à proximité égouttage",
-                        items: [
-                            { risque: "Atmosphère dangereuse", mesures: "Contrôler l’atmosphère avant intervention en fouille.", controles: "Vérification détecteurs gaz et ventilation." }
-                        ]
-                    },
-                    "marteau_piqueur_imp": {
-                        label: "Utilisation marteau-piqueur",
-                        items: [
-                            { risque: "Rupture conduite", mesures: "Prévoir un arrêt immédiat des travaux en cas d’incident.", controles: "Contrôle application procédure urgence." }
-                        ]
-                    },
-                    "travaux_voirie": {
-                        label: "Travaux voirie",
-                        items: [
-                            { risque: "Circulation proche impétrants", mesures: "Délimiter les zones d’évolution des engins.", controles: "Contrôle circulation et balisage chantier." }
-                        ]
-                    },
-                    "urgence_reseau": {
-                        label: "Intervention urgence réseau",
-                        items: [
-                            { risque: "Stress / précipitation", mesures: "Planifier les travaux et limiter les interventions en urgence.", controles: "Contrôle organisation chantier et briefing sécurité." }
-                        ]
-                    },
-                    "reseau_inconnu": {
-                        label: "Réseau inconnu découvert",
-                        items: [
-                            { risque: "Réaction inadaptée", mesures: "Former les équipes aux procédures d’urgence et d’évacuation.", controles: "Vérification exercices sécurité et consignes affichées." }
-                        ]
-                    }
+                    "fouille_manuel": { label: "Travail manuel en fouille", items: [{ risque: "Contact accidentel réseau", mesures: "Baliser les zones sensibles et limiter les accès.", controles: "Contrôle signalisation et zones interdites." }] },
+                    "meteo": { label: "Conditions météo défavorables", items: [{ risque: "Mauvaise visibilité réseaux", mesures: "Marquer clairement les réseaux au sol avant travaux.", controles: "Vérification du marquage et plans disponibles." }] }
                 }
             }
         };
 
-        // GESTION DU MOTEUR D'AFFICHAGE ET FILTRES DYNAMIQUES
         let checkedMainKeys = [];
         let checkedSourceKeys = [];
-        let checkedRisksList = [];
+        let selectedRisks = [];
 
         const mainDropdown = document.getElementById('main-dropdown');
         const sourceDropdown = document.getElementById('source-dropdown');
-        const sourceActions = document.getElementById('source-actions');
         const riskMultichoiceList = document.getElementById('risk-multichoice-list');
-        const riskLocationBox = document.getElementById('risk-location-box');
-        const riskLocationsContainer = document.getElementById('risk-locations-container');
-        const tableBody = document.getElementById('table-body');
-        const emptyState = document.getElementById('empty-state');
-        const resultsSection = document.getElementById('results-section');
-
         const countMain = document.getElementById('count-main');
         const countSource = document.getElementById('count-source');
         const countRisks = document.getElementById('count-risks');
+        const emptyState = document.getElementById('empty-state');
+        const resultsSection = document.getElementById('results-section');
+        const tableBody = document.getElementById('table-body');
+        const sourceActions = document.getElementById('source-actions');
 
+        // Initialisation de la liste des activités générales
         function initMainDropdown() {
             mainDropdown.innerHTML = '';
             Object.keys(database).forEach(key => {
-                const div = document.createElement('div');
-                div.className = "flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded text-xs transition-colors";
-                div.innerHTML = `<input type="checkbox" value="${key}" id="main-${key}" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
-                                 <label for="main-${key}" class="cursor-pointer font-medium text-slate-700 w-full">${database[key].label}</label>`;
-                div.querySelector('input').addEventListener('change', (e) => {
+                const label = document.createElement('label');
+                label.className = "flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded text-xs cursor-pointer transition-colors";
+                label.innerHTML = `<input type="checkbox" value="${key}" class="rounded text-indigo-600 focus:ring-indigo-500"> <span>${database[key].label}</span>`;
+                label.querySelector('input').addEventListener('change', (e) => {
                     if (e.target.checked) checkedMainKeys.push(key);
-                    else {
-                        checkedMainKeys = checkedMainKeys.filter(k => k !== key);
-                        Object.keys(database[key].sources).forEach(sKey => {
-                            checkedSourceKeys = checkedSourceKeys.filter(sk => sk !== sKey);
-                        });
-                    }
+                    else checkedMainKeys = checkedMainKeys.filter(k => k !== key);
                     countMain.textContent = checkedMainKeys.length;
                     renderSourceDropdown();
                     renderTable();
                 });
-                mainDropdown.appendChild(div);
+                mainDropdown.appendChild(label);
             });
         }
 
+        // Rendu des activités sources associées
         function renderSourceDropdown() {
+            sourceDropdown.innerHTML = '';
+            checkedSourceKeys = [];
+            
             if (checkedMainKeys.length === 0) {
-                sourceDropdown.innerHTML = '<div class="text-xs text-slate-400 italic p-1 text-center">Veuillez cocher au moins une activité générale à gauche.</div>';
+                sourceDropdown.innerHTML = '<div class="text-xs text-slate-400 italic p-1 text-center">Cochez au moins une activité générale.</div>';
                 sourceActions.style.display = 'none';
-                checkedSourceKeys = [];
                 countSource.textContent = 0;
                 return;
             }
-            sourceDropdown.innerHTML = '';
+
             sourceActions.style.display = 'flex';
-
-            checkedMainKeys.forEach(mKey => {
-                const header = document.createElement('div');
-                header.className = "text-[10px] font-bold text-indigo-600 uppercase tracking-wider mt-2 mb-1 px-1 border-b border-indigo-100";
-                header.textContent = database[mKey].label;
-                sourceDropdown.appendChild(header);
-
-                Object.keys(database[mKey].sources).forEach(sKey => {
-                    const src = database[mKey].sources[sKey];
-                    const isChecked = checkedSourceKeys.includes(sKey);
-                    const div = document.createElement('div');
-                    div.className = "flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded text-xs transition-colors pl-3";
-                    div.innerHTML = `<input type="checkbox" value="${sKey}" id="src-${sKey}" ${isChecked ? 'checked' : ''} class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
-                                     <label for="src-${sKey}" class="cursor-pointer text-slate-700 w-full">${src.label}</label>`;
-                    div.querySelector('input').addEventListener('change', (e) => {
-                        if (e.target.checked) checkedSourceKeys.push(sKey);
-                        else checkedSourceKeys = checkedSourceKeys.filter(sk => sk !== sKey);
+            checkedMainKeys.forEach(mainKey => {
+                const sources = database[mainKey].sources;
+                Object.keys(sources).forEach(srcKey => {
+                    const label = document.createElement('label');
+                    label.className = "flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded text-xs cursor-pointer transition-colors";
+                    label.innerHTML = `<input type="checkbox" value="${mainKey}|${srcKey}" class="rounded text-emerald-600 focus:ring-emerald-500"> <span class="text-slate-500 text-[10px] font-bold">[${database[mainKey].label}]</span> <span>${sources[srcKey].label}</span>`;
+                    
+                    label.querySelector('input').addEventListener('change', (e) => {
+                        if (e.target.checked) checkedSourceKeys.push(e.target.value);
+                        else checkedSourceKeys = checkedSourceKeys.filter(k => k !== e.target.value);
                         countSource.textContent = checkedSourceKeys.length;
                         renderTable();
                     });
-                    sourceDropdown.appendChild(div);
+                    sourceDropdown.appendChild(label);
                 });
             });
+            countSource.textContent = 0;
         }
 
+        // Initialisation globale de la liste unique des risques pour recherche multicritères
         function initRiskMultichoice() {
-            let allRisks = new Set();
-            Object.keys(database).forEach(mKey => {
-                Object.keys(database[mKey].sources).forEach(sKey => {
-                    database[mKey].sources[sKey].items.forEach(item => {
-                        allRisks.add(item.risque.trim());
-                    });
+            riskMultichoiceList.innerHTML = '';
+            const allRisks = new Set();
+            Object.values(database).forEach(act => {
+                Object.values(act.sources).forEach(src => {
+                    src.items.forEach(item => allRisks.add(item.risque));
                 });
             });
 
-            const uniqueRisksList = Array.from(allRisks).sort((a, b) => a.localeCompare(b, 'fr'));
-            riskMultichoiceList.innerHTML = '';
-
-            uniqueRisksList.forEach((risk, index) => {
-                const div = document.createElement('div');
-                div.className = "risk-item-row flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded text-xs transition-colors";
-                div.innerHTML = `<input type="checkbox" value="${risk}" id="risk-${index}" class="rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer">
-                                 <label for="risk-${index}" class="cursor-pointer text-slate-700 w-full">${risk}</label>`;
-                div.querySelector('input').addEventListener('change', (e) => {
-                    if (e.target.checked) checkedRisksList.push(risk);
-                    else checkedRisksList = checkedRisksList.filter(r => r !== risk);
-                    countRisks.textContent = checkedRisksList.length;
-                    updateRiskLocations();
+            Array.from(allRisks).sort().forEach(risk => {
+                const label = document.createElement('label');
+                label.className = "risk-item flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded text-xs cursor-pointer transition-colors";
+                label.innerHTML = `<input type="checkbox" value="${risk}" class="rounded text-indigo-600"> <span>${risk}</span>`;
+                label.querySelector('input').addEventListener('change', (e) => {
+                    if (e.target.checked) selectedRisks.push(risk);
+                    else selectedRisks = selectedRisks.filter(r => r !== risk);
+                    countRisks.textContent = selectedRisks.length;
                     renderTable();
                 });
-                riskMultichoiceList.appendChild(div);
+                riskMultichoiceList.appendChild(label);
             });
         }
 
         function filterRiskList() {
-            const query = document.getElementById('risk-search-input').value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-            const rows = riskMultichoiceList.querySelectorAll('.risk-item-row');
-            rows.forEach(row => {
-                const txt = row.querySelector('label').textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-                if (txt.includes(query)) row.classList.remove('hidden');
-                else row.classList.add('hidden');
+            const q = document.getElementById('risk-search-input').value.toLowerCase();
+            document.querySelectorAll('#risk-multichoice-list .risk-item').forEach(el => {
+                const text = el.textContent.toLowerCase();
+                el.style.display = text.includes(q) ? 'flex' : 'none';
             });
         }
 
         function clearRiskSelection() {
-            const checkboxes = riskMultichoiceList.querySelectorAll('input[type="checkbox"]');
-            checkboxes.forEach(cb => cb.checked = false);
-            checkedRisksList = [];
+            document.querySelectorAll('#risk-multichoice-list input').forEach(cb => cb.checked = false);
+            selectedRisks = [];
             countRisks.textContent = 0;
-            document.getElementById('risk-search-input').value = '';
-            filterRiskList();
-            updateRiskLocations();
             renderTable();
         }
 
-        function updateRiskLocations() {
-            if (checkedRisksList.length === 0) {
-                riskLocationBox.classList.add('hidden');
-                riskLocationsContainer.innerHTML = '';
-                return;
-            }
-            riskLocationBox.classList.remove('hidden');
-            riskLocationsContainer.innerHTML = '';
-
-            let foundLocations = [];
-            checkedRisksList.forEach(risk => {
-                Object.keys(database).forEach(mKey => {
-                    Object.keys(database[mKey].sources).forEach(sKey => {
-                        database[mKey].sources[sKey].items.forEach(item => {
-                            if (item.risque.trim() === risk) {
-                                const txt = `${database[mKey].label} → ${database[mKey].sources[sKey].label}`;
-                                if (!foundLocations.includes(txt)) foundLocations.push(txt);
-                            }
-                        });
-                    });
-                });
+        function toggleAllMain(check) {
+            checkedMainKeys = [];
+            document.querySelectorAll('#main-dropdown input').forEach(cb => {
+                cb.checked = check;
+                if(check) checkedMainKeys.push(cb.value);
             });
-
-            foundLocations.forEach(loc => {
-                const span = document.createElement('span');
-                span.className = "inline-flex items-center gap-1 bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] px-2 py-0.5 rounded-full font-medium shadow-sm";
-                span.innerHTML = `🛡️ ${loc}`;
-                riskLocationsContainer.appendChild(span);
-            });
+            countMain.textContent = checkedMainKeys.length;
+            renderSourceDropdown();
+            renderTable();
         }
 
+        function toggleAllSource(check) {
+            checkedSourceKeys = [];
+            document.querySelectorAll('#source-dropdown input').forEach(cb => {
+                cb.checked = check;
+                if(check) checkedSourceKeys.push(cb.value);
+            });
+            countSource.textContent = checkedSourceKeys.length;
+            renderTable();
+        }
+
+        // Moteur de rendu dynamique du tableau croisé
         function renderTable() {
             tableBody.innerHTML = '';
-            let rowsToRender = [];
+            let totalRows = 0;
 
-            // Étape 1 : Si aucune case n'est cochée du tout, masquer le tableau
-            if (checkedMainKeys.length === 0 && checkedRisksList.length === 0) {
-                resultsSection.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            // Étape 2 : Parcourir l'ensemble de l'arborescence pour filtrer les correspondances
-            Object.keys(database).forEach(mKey => {
-                Object.keys(database[mKey].sources).forEach(sKey => {
-                    // Vérifier si la source ou la catégorie générale parente est sélectionnée
-                    const isSourceSelected = checkedSourceKeys.includes(sKey);
-                    const isParentSelected = checkedMainKeys.includes(mKey);
-
-                    database[mKey].sources[sKey].items.forEach(item => {
-                        const matchesRiskFilter = checkedRisksList.length === 0 || checkedRisksList.includes(item.risque.trim());
+            Object.keys(database).forEach(mainKey => {
+                const mainAct = database[mainKey];
+                
+                Object.keys(mainAct.sources).forEach(srcKey => {
+                    const srcAct = mainAct.sources[srcKey];
+                    const compoundKey = `${mainKey}|${srcKey}`;
+                    
+                    // On filtre : soit l'activité source est cochée, soit le risque fait partie de la recherche directe
+                    const isSourceChecked = checkedSourceKeys.includes(compoundKey);
+                    
+                    srcAct.items.forEach(item => {
+                        const isRiskChecked = selectedRisks.includes(item.risque);
                         
-                        // Condition logique : Soit l'utilisateur filtre spécifiquement la structure d'activités, soit il recherche par risque global
-                        let displayCondition = false;
-                        if (checkedSourceKeys.length > 0) {
-                            displayCondition = isSourceSelected && matchesRiskFilter;
-                        } else if (checkedMainKeys.length > 0) {
-                            displayCondition = isParentSelected && matchesRiskFilter;
-                        } else {
-                            displayCondition = matchesRiskFilter;
-                        }
-
-                        if (displayCondition) {
-                            rowsToRender.push({
-                                mainLabel: database[mKey].label,
-                                srcLabel: database[mKey].sources[sKey].label,
-                                risque: item.risque,
-                                mesures: item.mesures,
-                                controles: item.controles
-                            });
+                        // Condition de correspondance des filtres
+                        if ((checkedSourceKeys.length === 0 && selectedRisks.length === 0) || 
+                            (checkedSourceKeys.length > 0 && isSourceChecked && selectedRisks.length === 0) ||
+                            (checkedSourceKeys.length === 0 && isRiskChecked) ||
+                            (checkedSourceKeys.length > 0 && isSourceChecked && isRiskChecked)) {
+                            
+                            if (checkedSourceKeys.length > 0 || selectedRisks.length > 0) {
+                                totalRows++;
+                                const tr = document.createElement('tr');
+                                tr.className = "hover:bg-slate-50 transition-colors";
+                                tr.innerHTML = `
+                                    <td class="p-3 font-semibold border-r border-slate-200">${mainAct.label}</td>
+                                    <td class="p-3 border-r border-slate-200">${srcAct.label}</td>
+                                    <td class="p-3 font-medium text-rose-700 border-r border-slate-200">${item.risque}</td>
+                                    <td class="p-3 text-slate-600 border-r border-slate-200">${item.mesures}</td>
+                                    <td class="p-3 text-emerald-700 font-medium">${item.controles}</td>
+                                `;
+                                tableBody.appendChild(tr);
+                            }
                         }
                     });
                 });
             });
 
-            // Étape 3 : Injecter les lignes HTML ou afficher l'état vide
-            if (rowsToRender.length > 0) {
-                rowsToRender.forEach(r => {
-                    const tr = document.createElement('tr');
-                    tr.className = "hover:bg-slate-50 transition-colors print:break-inside-avoid";
-                    tr.innerHTML = `
-                        <td class="p-3 border-r border-slate-200 font-bold text-slate-900 bg-slate-50/40">${r.mainLabel}</td>
-                        <td class="p-3 border-r border-slate-200 font-medium text-slate-700">${r.srcLabel}</td>
-                        <td class="p-3 border-r border-slate-200 text-rose-700 font-semibold"><span class="inline-block bg-rose-50 px-1.5 py-0.5 rounded border border-rose-100">${r.risque}</span></td>
-                        <td class="p-3 border-r border-slate-200 text-slate-600 font-normal leading-relaxed">${r.mesures}</td>
-                        <td class="p-3 text-emerald-700 font-medium bg-emerald-50/10 leading-relaxed">${r.controles}</td>
-                    `;
-                    tableBody.appendChild(tr);
-                });
+            if (totalRows > 0) {
                 emptyState.classList.add('hidden');
                 resultsSection.classList.remove('hidden');
             } else {
@@ -916,34 +430,9 @@
             }
         }
 
-        function toggleAllMain(checkAll) {
-            checkedMainKeys = [];
-            const checkboxes = mainDropdown.querySelectorAll('input[type="checkbox"]');
-            checkboxes.forEach(cb => {
-                cb.checked = checkAll;
-                if (checkAll) checkedMainKeys.push(cb.value);
-            });
-            if (!checkAll) checkedSourceKeys = [];
-            countMain.textContent = checkedMainKeys.length;
-            renderSourceDropdown();
-            renderTable();
-        }
-
-        function toggleAllSource(checkAll) {
-            checkedSourceKeys = [];
-            const checkboxes = sourceDropdown.querySelectorAll('input[type="checkbox"]');
-            checkboxes.forEach(cb => {
-                cb.checked = checkAll;
-                if (checkAll) checkedSourceKeys.push(cb.value);
-            });
-            countSource.textContent = checkedSourceKeys.length;
-            renderTable();
-        }
-
-        // Initialisation globale au chargement de la page
+        // Initialisation
         initMainDropdown();
         initRiskMultichoice();
-        applyExcelPrefill();
     </script>
 </body>
 </html>
