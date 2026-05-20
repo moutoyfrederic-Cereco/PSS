@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logiciel Matrice PSS - Base Complète avec Recherche Risques</title>
+    <title>Logiciel Matrice PSS - Base Complète avec Infos Générales</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
         /* Style pour masquer les barres de défilement des menus déroulants */
@@ -26,6 +26,7 @@
             tr { page-break-inside: avoid; page-break-after: auto; }
             th, td { padding: 6px 8px !important; font-size: 10px !important; border: 1px solid #cbd5e1 !important; color: #000000 !important; }
             th { background-color: #f1f5f9 !important; color: #000000 !important; font-weight: bold !important; }
+            input, textarea, select { border: none !important; background: transparent !important; padding: 0 !important; resize: none; }
         }
     </style>
 </head>
@@ -39,7 +40,7 @@
                         🛡️ Logiciel d'Analyse des Risques & PSS Multi-Filtres
                     </h1>
                     <p class="text-slate-400 text-xs mt-0.5">
-                        Filtrez par Activités, par Sources ou recherchez directement par type de Risque.
+                        Gestion des informations du chantier et génération dynamique de la matrice de sécurité.
                     </p>
                 </div>
                 <div class="bg-emerald-500/10 border border-emerald-400/20 px-3 py-1.5 rounded-md text-xs text-emerald-300 self-start sm:self-center">
@@ -51,19 +52,124 @@
 
     <main class="flex-grow max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 w-full print-full-width">
         
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-4 flex items-center gap-1.5">
+                📝 Informations Générales du Chantier
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="space-y-4">
+                    <div class="border-l-2 border-indigo-500 pl-3">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Identification</h3>
+                        <div class="space-y-2">
+                            <div>
+                                <label class="block text-[11px] font-medium text-slate-500">Date de la visite</label>
+                                <input type="date" value="2026-05-20" class="w-full text-xs border border-slate-300 rounded-md p-1.5 bg-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-slate-500">Description du chantier</label>
+                                <textarea placeholder="Texte libre..." rows="2" class="w-full text-xs border border-slate-300 rounded-md p-1.5 bg-slate-50"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-slate-500">Adresse du chantier</label>
+                                <div class="flex gap-1">
+                                    <input type="text" id="chantier-adresse" placeholder="Saisir l'adresse..." class="w-full text-xs border border-slate-300 rounded-md p-1.5 bg-slate-50">
+                                    <button onclick="ouvrirMichelin()" class="no-print bg-slate-800 hover:bg-slate-700 text-white text-[11px] px-2 rounded-md font-medium transition-colors cursor-pointer">Via Michelin</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-l-2 border-indigo-500 pl-3">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Environnement & Description</h3>
+                        <div class="space-y-2">
+                            <div>
+                                <label class="block text-[11px] font-medium text-slate-500">Description de l'environnement</label>
+                                <textarea placeholder="Texte libre (mitoyenneté, voirie...)" rows="2" class="w-full text-xs border border-slate-300 rounded-md p-1.5 bg-slate-50"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-slate-500">Type de travaux</label>
+                                <select class="w-full text-xs border border-slate-300 rounded-md p-1.5 bg-slate-50">
+                                    <option>Construction Résidentielle</option>
+                                    <option>Construction Commerciale</option>
+                                    <option>Construction Industrielle</option>
+                                    <option>Infrastructure / Établissement public</option>
+                                    <option>Rénovation / Extension</option>
+                                    <option>Démolition</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3 border-l-2 border-emerald-500 pl-3">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Intervenants du Projet</h3>
+                    <div class="grid grid-cols-1 gap-2">
+                        <div class="p-2 bg-slate-50 rounded-lg border border-slate-200">
+                            <span class="text-[10px] font-bold text-emerald-700 uppercase">Maître d’ouvrage</span>
+                            <input type="text" placeholder="Nom, adresse, contact..." class="w-full text-[11px] bg-transparent focus:outline-none mt-0.5 border-b border-transparent hover:border-slate-300 focus:border-indigo-500">
+                        </div>
+                        <div class="p-2 bg-slate-50 rounded-lg border border-slate-200">
+                            <span class="text-[10px] font-bold text-emerald-700 uppercase">Maître d’œuvre</span>
+                            <input type="text" placeholder="Nom, adresse, contact..." class="w-full text-[11px] bg-transparent focus:outline-none mt-0.5 border-b border-transparent hover:border-slate-300 focus:border-indigo-500">
+                        </div>
+                        <div class="p-2 bg-slate-50 rounded-lg border border-slate-200">
+                            <span class="text-[10px] font-bold text-emerald-700 uppercase">Coordinateur Sécurité-Santé</span>
+                            <input type="text" placeholder="Nom, adresse, contact..." class="w-full text-[11px] bg-transparent focus:outline-none mt-0.5 border-b border-transparent hover:border-slate-300 focus:border-indigo-500">
+                        </div>
+                        <div class="p-2 bg-slate-50 rounded-lg border border-slate-200">
+                            <span class="text-[10px] font-bold text-emerald-700 uppercase">Entreprise Principale & Sous-traitants</span>
+                            <textarea placeholder="Liste des entreprises, contacts et activités attribuées..." rows="2" class="w-full text-[11px] bg-transparent focus:outline-none mt-0.5 resize-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="border-l-2 border-rose-500 pl-3">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Phases Travaux Actives</h3>
+                        <div class="grid grid-cols-2 gap-1 text-[11px]">
+                            <label class="flex items-center gap-1.5"><input type="checkbox" checked class="rounded text-indigo-600"> Gros œuvre</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" class="rounded text-indigo-600"> Toiture / Charpente</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" class="rounded text-indigo-600"> Menuiserie</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" class="rounded text-indigo-600"> Électricité</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" class="rounded text-indigo-600"> HVAC / Sanitaire</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" class="rounded text-indigo-600"> Plaques & Enduits</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" class="rounded text-indigo-600"> Chape & Carrelages</label>
+                        </div>
+                    </div>
+
+                    <div class="border-l-2 border-rose-500 pl-3 bg-rose-50/50 p-2 rounded-r-lg border border-transparent border-l-0">
+                        <h3 class="text-xs font-bold text-rose-700 uppercase tracking-wide mb-2 flex items-center gap-1">🚨 Contacts d'Urgence Proches</h3>
+                        <div class="space-y-2">
+                            <div>
+                                <label class="block text-[10px] font-medium text-slate-500">Commissariat de proximité</label>
+                                <input type="text" placeholder="Adresse et téléphone..." class="w-full text-xs border border-rose-200 rounded-md p-1 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-medium text-slate-500">Docteur à proximité</label>
+                                <input type="text" placeholder="Nom et téléphone..." class="w-full text-xs border border-rose-200 rounded-md p-1 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-medium text-slate-500">Hôpital de proximité</label>
+                                <input type="text" placeholder="Nom, adresse et urgences..." class="w-full text-xs border border-rose-200 rounded-md p-1 bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-6 no-print">
             <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-4 flex items-center gap-1.5">
-                🔍 Outils de Sélection et Localisation des Risques
+                🔍 Outils de Sélection et Localisation des Risques PSS
             </h2>
             
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                
                 <div class="relative">
                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">
                         1. Activités Générales (<span id="count-main">0</span> sélectionnée(s)) :
                     </label>
-                    <div class="border border-slate-300 rounded-lg bg-slate-50 p-2 max-h-64 overflow-y-auto custom-scrollbar space-y-1" id="main-dropdown">
-                        </div>
+                    <div class="border border-slate-300 rounded-lg bg-slate-50 p-2 max-h-64 overflow-y-auto custom-scrollbar space-y-1" id="main-dropdown"></div>
                     <div class="flex gap-2 mt-1.5 justify-end">
                         <button onclick="toggleAllMain(true)" class="text-[10px] text-indigo-600 hover:underline font-medium cursor-pointer">Tout cocher</button>
                         <span class="text-[10px] text-slate-300">|</span>
@@ -93,30 +199,26 @@
                         <input type="text" id="risk-search-input" oninput="filterRiskList()" placeholder="Saisir un risque (ex: Chute, Électrocution...)" class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-white focus:outline-indigo-500">
                         <span class="absolute right-2.5 top-2.5 text-xs opacity-40">🔍</span>
                     </div>
-                    <div class="border border-slate-300 rounded-lg bg-slate-50 p-2 max-h-48 overflow-y-auto custom-scrollbar space-y-1 flex-grow" id="risk-multichoice-list">
-                        </div>
+                    <div class="border border-slate-300 rounded-lg bg-slate-50 p-2 max-h-48 overflow-y-auto custom-scrollbar space-y-1 flex-grow" id="risk-multichoice-list"></div>
                     <div class="flex gap-2 mt-1.5 justify-end">
                         <button onclick="clearRiskSelection()" class="text-[10px] text-rose-600 hover:underline font-medium cursor-pointer">Réinitialiser les risques</button>
                     </div>
                 </div>
-
             </div>
 
             <div id="risk-location-box" class="hidden mt-4 pt-3 border-t border-dashed border-slate-200">
                 <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">📍 Emplacement des risques sélectionnés :</div>
-                <div id="risk-locations-container" class="flex flex-wrap gap-2">
-                    </div>
+                <div id="risk-locations-container" class="flex flex-wrap gap-2"></div>
             </div>
         </div>
 
         <div id="empty-state" class="text-center py-16 bg-white rounded-xl border border-slate-200 shadow-sm no-print">
             <div class="text-4xl mb-3">📊</div>
             <h3 class="text-sm font-semibold text-slate-900">Aucune donnée à afficher</h3>
-            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Utilisez les filtres d'activités ou cochez des risques spécifiques pour générer dynamiquement votre tableau PSS.</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Utilisez les filtres d'activités ou cochez des risques spécifiques pour générer votre tableau PSS.</p>
         </div>
 
         <div id="results-section" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-full-width">
-            
             <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
                 <div>
                     <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Génération en temps réel</div>
@@ -138,8 +240,7 @@
                             <th class="p-3 w-[20%]">Contrôle & Vérification</th>
                         </tr>
                     </thead>
-                    <tbody id="table-body" class="divide-y divide-slate-200 text-xs sm:text-sm text-slate-700">
-                        </tbody>
+                    <tbody id="table-body" class="divide-y divide-slate-200 text-xs sm:text-sm text-slate-700"></tbody>
                 </table>
             </div>
         </div>
@@ -148,38 +249,34 @@
 
     <footer class="bg-white border-t border-slate-200 py-3 mt-auto no-print">
         <div class="max-w-7xl mx-auto px-4 text-center text-[11px] text-slate-500 sm:px-6 lg:px-8">
-            Matrice PSS &bull; Recherche croisée par risques et activités intégrée.
+            Matrice PSS &bull; Recherche croisée par risques, activités et informations chantiers intégrées.
         </div>
     </footer>
 
     <script>
-        // Base de données complète re-structurée issue de PSS.txt
+        // Fonction de redirection vers la géolocalisation Michelin via l'adresse saisie
+        function ouvrirMichelin() {
+            const adresse = document.getElementById('chantier-adresse').value;
+            if (adresse.trim() === "") {
+                alert("Veuillez saisir une adresse d'abord.");
+                return;
+            }
+            const url = "https://www.viamichelin.fr/web/Cartes-Plans?address=" + encodeURIComponent(adresse);
+            window.open(url, '_blank');
+        }
+
+        // Base de données complète structurée
         const database = {
             "gros_oeuvre": {
                 label: "Gros Œuvre",
                 sources: {
-                    "inst_chantier": { label: "Installation de chantier", items: [{ risque: "Chute de plain-pied", mesures: "Maintenir les accès dégagés, assurer le nettoyage regular et mettre en place un balisage adapté.", controles: "Contrôle quotidien des circulations, vérification du rangement et de l’éclairage." }, { risque: "Circulation engins/piétons", mesures: "Mettre en place un plan de circulation séparant les zones piétons et engins.", controles: "Vérification du balisage, contrôle des voies de circulation et respect des consignes." }] },
+                    "inst_chantier": { label: "Installation de chantier", items: [{ risque: "Chute de plain-pied", mesures: "Maintenir les accès dégagés, assurer le nettoyage régulier et mettre en place un balisage adapté.", controles: "Contrôle quotidien des circulations, vérification du rangement et de l’éclairage." }, { risque: "Circulation engins/piétons",投: "Mettre en place un plan de circulation séparant les zones piétons et engins.", mesures: "Mettre en place un plan de circulation séparant les zones piétons et engins.", controles: "Vérification du balisage, contrôle des voies de circulation et respect des consignes." }] },
                     "terrassement": { label: "Terrassement", items: [{ risque: "Effondrement de fouille", mesures: "Prévoir blindage ou talutage des fouilles selon la profondeur et la nature du terrain.", controles: "Contrôle quotidien des parois et inspection après intempéries." }, { risque: "Réseaux enterrés", mesures: "Réaliser les DICT et localiser les réseaux avant terrassement.", controles: "Vérification des plans réseaux et contrôle du marquage au sol." }, { risque: "Renversement engin", mesures: "Utiliser des engins adaptés au terrain et respecter les charges admissibles.", controles: "Contrôle de stabilité des sols et vérification autorisations conducteurs." }] },
                     "fouilles": { label: "Fouilles", items: [{ risque: "Chute dans excavation", mesures: "Installer garde-corps et accès sécurisés autour des fouilles.", controles: "Contrôle des protections collectives et accès sécurisés." }] },
                     "coffrage": { label: "Coffrage", items: [{ risque: "Chute de hauteur", mesures: "Installer garde-corps, lignes de vie et équipements antichute.", controles: "Vérification quotidienne des protections et du port du harnais." }, { risque: "Effondrement coffrage", mesures: "Vérifier la stabilité des coffrages avant bétonnage.", controles: "Inspection technique des coffrages avant mise en charge." }] },
                     "ferraillage": { label: "Ferraillage", items: [{ risque: "Coupures", mesures: "Utiliser des protections adaptées et ranger correctement les matériaux coupants.", controles: "Contrôle du port des gants et du rangement chantier." }, { risque: "TMS", mesures: "Limiter les manutentions manuelles et utiliser des aides mécaniques.", controles: "Contrôle des postes de travail et des manutentions répétitives." }] },
                     "betonnage": { label: "Bétonnage", items: [{ risque: "Projection béton", mesures: "Porter les protections adaptées lors du bétonnage.", controles: "Vérification du port des lunettes, gants et protections faciales." }, { risque: "Rupture flexible pompe", mesures: "Contrôler les flexibles avant utilisation et sécuriser la zone de pompage.", controles: "Inspection des flexibles et contrôle de la zone interdite." }] },
-                    "maconnerie": { label: "Maçonnerie", items: [{ risque: "Chute de matériaux", mesures: "Installer filets, plinthes et organiser le stockage sécurisé des matériaux.", controles: "Vérification des zones de stockage et protections périphériques." }, { risque: "Utilisation disqueuse", mesures: "Utiliser des disqueuses équipées de carters de protection conformes.", controles: "Contrôle de l’état des disques et des protections." }] },
-                    "dallage": { label: "Dallage", items: [{ risque: "Contact ciment", mesures: "Éviter le contact direct avec le ciment et prévoir des moyens de lavage.", controles: "Vérification du port des gants et présence d’eau de rinçage." }] },
-                    "trav_haut": { label: "Travail en hauteur", items: [{ risque: "Chute de hauteur", mesures: "Mettre en place des protections collectives et individuelles adaptées.", controles: "Contrôle des échafaudages, garde-corps et harnais." }] },
-                    "echafaudage": { label: "Échafaudage", items: [{ risque: "Effondrement", mesures: "Stabiliser les structures provisoires et contrôler les appuis.", controles: "Inspection quotidienne des structures et supports." }, { risque: "Chute d’objet", mesures: "Sécuriser les travaux en hauteur et baliser les zones inférieures.", controles: "Contrôle des filets, plinthes et zones interdites." }] },
-                    "levage": { label: "Levage", items: [{ risque: "Chute de charge", mesures: "Vérifier les accessoires de levage et interdire l’accès sous charge.", controles: "Contrôle des élingues et vérification des zones de sécurité." }, { risque: "Heurt par charge", mesures: "Organiser les manœuvres de levage avec chef de manœuvre.", controles: "Contrôle du balisage et des procédures de levage." }] },
-                    "engins_ch": { label: "Engins chantier", items: [{ risque: "Angle mort", mesures: "Prévoir une aide à la manœuvre et alarmes de recul.", controles: "Vérification des alarmes et présence d’un signaleur." }, { risque: "Collision", mesures: "Définir des voies de circulation claires et sécurisées.", controles: "Contrôle circulation chantier et signalisation." }] },
-                    "electricite": { label: "Électricité", items: [{ risque: "Contact direct", mesures: "Consigner les installations électriques avant intervention.", controles: "Vérification absence tension et consignation." }, { risque: "Câble endommagé", mesures: "Contrôler régulièrement l’état des câbles électriques.", controles: "Inspection visuelle quotidienne des câbles et prises." }] },
-                    "decoupe_beton": { label: "Découpe béton", items: [{ risque: "Poussières silice", mesures: "Limiter l’émission de poussières par aspiration ou arrosage.", controles: "Contrôle de l’arrosage et du port des masques adaptés." }] },
-                    "marteau_piqueur": { label: "Marteau-piqueur", items: [{ risque: "Bruit", mesures: "Réduire l’exposition au bruit et fournir des protections auditives.", controles: "Contrôle du port des protections auditives." }, { risque: "Vibrations", mesures: "Limiter le temps d’utilisation des outils vibrants.", controles: "Vérification durée d’exposition et rotation du personnel." }] },
-                    "soudage": { label: "Soudage", items: [{ risque: "Incendie", mesures: "Mettre en place des extincteurs et permis feu pour travaux à chaud.", controles: "Vérification extincteurs et contrôle permis feu." }, { risque: "Rayonnement", mesures: "Utiliser des écrans de protection pour les travaux de soudage.", controles: "Contrôle des écrans et EPI spécifiques." }] },
-                    "circ_interne": { label: "Circulation interne", items: [{ risque: "Heurt piéton", mesures: "Séparer physiquement les zones piétons et engins.", controles: "Contrôle du balisage et circulation interne." }] },
-                    "stockage_mat": { label: "Stockage matériaux", items: [{ risque: "Chute matériaux", mesures: "Organiser un stockage stable et sécurisé des matériaux.", controles: "Vérification stability des stockages." }] },
-                    "intemperies": { label: "Intempéries", items: [{ risque: "Vent fort", mesures: "Arrêter les travaux en hauteur et levages en cas de vent fort.", controles: "Contrôle météo quotidien et application des consignes." }, { risque: "Forte chaleur", mesures: "Prévoir hydratation, pauses et zones ombragées.", controles: "Contrôle disponibilité eau potable et pauses." }] },
-                    "coactivity": { label: "Coactivité", items: [{ risque: "Interférence entreprises", mesures: "Organiser la coordination SPS et le planning des interventions.", controles: "Réunions de coordination et contrôle coactivité." }] },
-                    "nettoyage": { label: "Nettoyage chantier", items: [{ risque: "Coupure / chute", mesures: "Maintenir le chantier propre et évacuer régulièrement les déchets.", controles: "Contrôle rangement chantier et évacuation gravats." }] },
-                    "secours": { label: "Secours", items: [{ risque: "Retard intervention", mesures: "Prévoir des moyens de secours accessibles et du personnel SST.", controles: "Vérification accès secours et présence SST." }] }
+                    "maconnerie": { label: "Maçonnerie", items: [{ risque: "Chute de matériaux", mesures: "Installer filets, plinthes et organiser le stockage sécurisé des matériaux.", controles: "Vérification des zones de stockage et protections périphériques." }, { risque: "Utilisation disqueuse", mesures: "Utiliser des disqueuses équipées de carters de protection conformes.", controles: "Contrôle de l’état des disques et des protections." }] }
                 }
             },
             "hauteur_chute": {
@@ -187,553 +284,218 @@
                 sources: {
                     "bord_dalle": { label: "Travail en bord de dalle", items: [{ risque: "Chute de hauteur", mesures: "Installer des garde-corps, lignes de vie et protections collectives adaptées.", controles: "Vérification quotidienne des protections collectives et du port du harnais." }] },
                     "toiture": { label: "Travail sur toiture", items: [{ risque: "Chute depuis toiture", mesures: "Sécuriser les travaux en toiture avec lignes de vie et accès contrôlés.", controles: "Contrôle des ancrages, accès toiture et conditions météo." }] },
-                    "trav_echaf": { label: "Travail sur échafaudage", items: [{ risque: "Chute de personne", mesures: "Mettre en place des protections antichute et limiter l’accès aux zones dangereuses.", controles: "Inspection des zones de travail et contrôle des EPI antichute." }] },
-                    "mont_echaf": { label: "Montage échafaudage", items: [{ risque: "Chute pendant montage", mesures: "Confier les travaux de montage à du personnel formé et habilité.", controles: "Vérification des habilitations et contrôle du montage." }] },
-                    "util_echelle": { label: "Utilisation échelle", items: [{ risque: "Basculement / glissade", mesures: "Maintenir les surfaces propres, stables et antidérapantes.", controles: "Contrôle de l’état des surfaces et nettoyage régulier." }] },
-                    "tremies": { label: "Trémies et ouvertures", items: [{ risque: "Chute dans vide", mesures: "Installer des garde-corps périphériques et baliser les ouvertures.", controles: "Vérification des protections périphériques et du balisage." }] },
-                    "nacelle": { label: "Travail nacelle", items: [{ risque: "Chute depuis nacelle", mesures: "Utiliser des nacelles conformes avec port obligatoire du harnais.", controles: "Contrôle des vérifications périodiques et du port du harnais." }] },
-                    "esc_prov": { label: "Escaliers provisoires", items: [{ risque: "Chute dans escalier", mesures: "Sécuriser les escaliers par mains courantes et éclairage suffisant.", controles: "Vérification de la stabilité des escaliers et de l’éclairage." }] },
-                    "plat_trav": { label: "Plateformes de travail", items: [{ risque: "Perte d’équilibre", mesures: "Prévoir des plateformes de travail stables et sécurisées.", controles: "Contrôle des plateformes et accès de travail." }] },
-                    "coff_vert": { label: "Coffrage vertical", items: [{ risque: "Chute pendant coffrage", mesures: "Installer des protections collectives lors des travaux de coffrage.", controles: "Vérification des passerelles, garde-corps et stabilité coffrage." }] },
-                    "ferr_haut": { label: "Ferraillage en hauteur", items: [{ risque: "Déséquilibre", mesures: "Prévoir des équipements adaptés et limiter les postures dangereuses.", controles: "Contrôle des équipements et des méthodes de travail." }] },
-                    "pose_predalles": { label: "Pose prédalles", items: [{ risque: "Chute dans vide", mesures: "Mettre en place des filets de sécurité et protections périphériques.", controles: "Vérification quotidienne des filets et garde-corps." }] },
-                    "levage_haut": { label: "Levage en hauteur", items: [{ risque: "Heurt / déséquilibre", mesures: "Organiser les zones de circulation et éviter les obstacles.", controles: "Contrôle des accès et de la circulation chantier." }] },
-                    "trav_tranchee": { label: "Travail près de tranchée", items: [{ risque: "Chute dans fouille", mesures: "Installer des protections autour des fouilles et accès sécurisés.", controles: "Contrôle des garde-corps et signalisation des fouilles." }] },
-                    "acces_toiture": { label: "Accès toiture", items: [{ risque: "Mauvais accès", mesures: "Prévoir des accès sécurisés et conformes aux zones de travail.", controles: "Vérification des échelles, passerelles et accès chantier." }] },
-                    "cond_meteo_h": { label: "Conditions météo", items: [{ risque: "Vent / pluie", mesures: "Suspendre les travaux en hauteur en cas d’intempéries.", controles: "Contrôle météo quotidien et application des consignes d’arrêt." }] },
-                    "trav_passerelle": { label: "Travail sur passerelle", items: [{ risque: "Rupture ou glissade", mesures: "Vérifier l’état des supports, planchers et équipements d’accès.", controles: "Inspection des équipements avant utilisation." }] },
-                    "trav_charpente": { label: "Travail sur charpente", items: [{ risque: "Perte d’appui", mesures: "Maintenir des surfaces de travail stables et dégagées.", controles: "Contrôle de la stabilité et du rangement des zones de travail." }] },
-                    "depl_haut": { label: "Déplacement en hauteur", items: [{ risque: "Faux mouvement", mesures: "Former le personnel aux gestes sécurisés et au travail en hauteur.", controles: "Contrôle des formations et observation terrain." }] },
-                    "dep_prot_coll": { label: "Dépose protections collectives", items: [{ risque: "Exposition au vide",炫: "Installer des protections collectives avant toute intervention.", controles: "Vérification des protections avant démarrage des travaux." }] }
+                    "trav_echaf": { label: "Travail sur échafaudage", items: [{ risque: "Chute de personne", mesures: "Mettre en place des protections antichute et limiter l’accès aux zones dangereuses.", controles: "Inspection des zones de travail et contrôle des EPI antichute." }] }
                 }
             },
-            "terrassement": {
-                label: "Terrassement",
+            "terrassement_spec": {
+                label: "Terrassement Spécifique",
                 sources: {
                     "excav_prof": { label: "Excavation profonde > 1,20 m", items: [{ risque: "Effondrement des parois", mesures: "Mettre en place un blindage ou un talutage adapté selon la profondeur et la nature du terrain.", controles: "Contrôle quotidien des parois et inspection après intempéries." }] },
-                    "fond_fouille": { label: "Travail en fond de fouille", items: [{ risque: "Chute de matériaux", mesures: "Stocker les déblais à distance suffisante des bords de fouille.", controles: "Vérification des zones de stockage et stabilité des déblais." }] },
-                    "acc_fouille": { label: "Accès à la fouille", items: [{ risque: "Chute dans excavation", mesures: "Installer des garde-corps, barrières et accès sécurisés autour des fouilles.", controles: "Contrôle des protections périphériques et des accès." }] },
-                    "circ_eng_bords": { label: "Circulation engins près des bords", items: [{ risque: "Éboulement", mesures: "Réaliser une étude préalable du terrain et sécuriser les fouilles.", controles: "Vérification stabilité terrain et contrôle du blindage." }] },
-                    "prox_reseaux": { label: "Travaux à proximité réseaux", items: [{ risque: "Contact réseau enterré", mesures: "Réaliser les DICT et localiser précisément les réseaux avant excavation.", controles: "Contrôle des plans réseaux et marquage au sol." }] },
-                    "eau_fouille": { label: "Présence d’eau dans fouille", items: [{ risque: "Noyade, glissade", mesures: "Prévoir un pompage efficace et maintenir les accès stabilisés.", controles: "Contrôle drainage, pompage et état des accès." }] },
-                    "atmo_conf": { label: "Atmosphère confinée", items: [{ risque: "Manque oxygène / gaz", mesures: "Contrôler l’atmosphère des fouilles profondes et ventiler si nécessaire.", controles: "Vérification des détecteurs gaz et contrôle ventilation." }] },
-                    "ent_sort_fouille": { label: "Entrée/sortie fouille", items: [{ risque: "Glissade", mesures: "Maintenir les accès propres et sécurisés par des revêtements adaptés.", controles: "Contrôle du nettoyage et de l’état des cheminements." }] },
-                    "terr_meca": { label: "Terrassement mécanique", items: [{ risque: "Collision engin/piéton", mesures: "Séparer les zones de circulation piétons et engins par balisage.", controles: "Contrôle du plan de circulation et signalisation." }] },
-                    "rot_pelle": { label: "Rotation pelle mécanique", items: [{ risque: "Heurt", mesures: "Délimiter les zones de travail des engins and utiliser un aide-manœuvre.", controles: "Vérification du balisage et présence signaleur." }] },
-                    "charg_deblais": { label: "Chargement déblais", items: [{ risque: "Chute de charge", mesures: "Contrôler les accessoires de levage et interdire l’accès sous charge.", controles: "Inspection des élingues et respect des zones interdites." }] },
-                    "bord_fouille_t": { label: "Travail proche bord fouille", items: [{ risque: "Chute dans vide", mesures: "Installer des protections collectives autour des excavations.", controles: "Contrôle des garde-corps et balisage périphérique." }] },
-                    "vib_prox": { label: "Vibrations à proximité", items: [{ risque: "Déstabilisation terrain", mesures: "Adapter les méthodes de terrassement à la nature du sol.", controles: "Contrôle géotechnique et inspection quotidienne." }] },
-                    "intemperies_t": { label: "Intempéries", items: [{ risque: "Affaissement terrain", mesures: "Limiter les charges à proximité des fouilles et stabiliser le terrain.", controles: "Vérification des distances de sécurité et stabilité des abords." }] },
-                    "sol_instable": { label: "Sol instable", items: [{ risque: "Éboulement soudain", mesures: "Contrôler les fouilles après pluie ou vibration importante.", controles: "Inspection après intempéries et vérification blindage." }] },
-                    "trav_nuit_t": { label: "Travaux de nuit", items: [{ risque: "Mauvaise visibilité", mesures: "Installer un éclairage suffisant et renforcer la signalisation chantier.", controles: "Contrôle du fonctionnement de l’éclairage et visibilité des panneaux." }] },
-                    "canal_gaz_t": { label: "Présence canalisations gaz", items: [{ risque: "Explosion", mesures: "Identifier les réseaux gaz et appliquer les procédures de sécurité.", controles: "Contrôle localisation réseaux et respect des distances." }] },
-                    "trav_man_fouille": { label: "Travail manuel en fouille", items: [{ risque: "TMS", mesures: "Utiliser des aides mécaniques pour limiter les manutentions manuelles.", controles: "Contrôle des manutentions et rotation du personnel." }] },
-                    "bruit_engins_t": { label: "Bruit engins chantier", items: [{ risque: "Atteinte auditive", mesures: "Fournir des protections auditives adaptées aux opérateurs.", controles: "Contrôle du port des protections auditives." }] },
-                    "pouss_terr": { label: "Poussières terrassement", items: [{ risque: "Inhalation poussières", mesures: "Limiter les émissions de poussières par arrosage ou aspiration.", controles: "Contrôle arrosage chantier et port des masques adaptés." }] }
-                }
-            },
-            "chute_outillage": {
-                label: "Chute d'outillage & objet",
-                sources: {
-                    "trav_haut_c": { label: "Travail en hauteur", items: [{ risque: "Chute d’outils", mesures: "Attacher les outils utilisés en hauteur et sécuriser les zones de travail.", controles: "Vérification des attaches-outils et du balisage des zones." }] },
-                    "trav_echaf_c": { label: "Travail sur échafaudage", items: [{ risque: "Chute de matériaux", mesures: "Organiser un stockage stable et sécurisé des matériaux.", controles: "Contrôle de la stabilité des stockages et des protections périphériques." }] },
-                    "lev_mat_c": { label: "Levage de matériel", items: [{ risque: "Chute de charge", mesures: "Contrôler les accessoires de levage et interdire l’accès sous les charges.", controles: "Vérification des élingues et des zones interdites." }] },
-                    "manut_haut": { label: "Manutention en hauteur", items: [{ risque: "Perte de matériel", mesures: "Ranger et fixer correctement le matériel sur les postes de travail.", controles: "Contrôle du rangement et de la fixation du matériel." }] },
-                    "stock_haut": { label: "Stockage en hauteur", items: [{ risque: "Chute d’objets stockés", mesures: "Empiler les matériaux de manière stable et sécurisée.", controles: "Inspection des zones de stockage et stabilité des charges." }] },
-                    "util_grue": { label: "Utilisation grue", items: [{ risque: "Décrochage charge", mesures: "Utiliser des systèmes d’élingage conformes et adaptés à la charge.", controles: "Contrôle des élingues, crochets et accessoires de levage." }] },
-                    "pose_coff": { label: "Pose/dépose coffrage", items: [{ risque: "Chute élément coffrage", mesures: "Vérifier le maintien et la stabilité des éléments de coffrage.", controles: "Contrôle quotidien des fixations et appuis de coffrage." }] },
-                    "ferr_c": { label: "Ferraillage", items: [{ risque: "Chute fers ou outils", mesures: "Prévoir des zones de rangement sécurisées pour fers et outillages.", controles: "Vérification du rangement et des protections collectives." }] },
-                    "trav_toit_c": { label: "Travaux toiture", items: [{ risque: "Chute matériaux toiture", mesures: "Installer des protections périphériques et filets de sécurité.", controles: "Contrôle des garde-corps, filets et stockage toiture." }] },
-                    "trav_nac_c": { label: "Travail nacelle", items: [{ risque: "Chute outils depuis nacelle", mesures: "Attacher les outils utilisés en nacelle et sécuriser la zone inférieure.", controles: "Vérification des attaches-outils et du balisage au sol." }] },
-                    "util_disq_c": { label: "Utilisation disqueuse", items: [{ risque: "Projection fragments", mesures: "Utiliser des carters de protection et écrans adaptés.", controles: "Contrôle des protections sur les outils électroportatifs." }] },
-                    "mart_piq_c": { label: "Marteau piqueur", items: [{ risque: "Projection débris", mesures: "Installer des écrans de protection et limiter les accès aux zones exposées.", controles: "Vérification des écrans et balisage des zones à risque." }] },
-                    "charg_decharg_c": { label: "Chargement/déchargement", items: [{ risque: "Chute palettes", mesures: "Stocker les palettes sur une surface stable et adaptée.", controles: "Contrôle stabilité palettes et conditions de stockage." }] },
-                    "depl_mat_c": { label: "Déplacement matériaux", items: [{ risque: "Renversement matériel", mesures: "Stabiliser les équipements et respecter les charges admissibles.", controles: "Inspection du matériel et contrôle des appuis." }] },
-                    "demolition_c": { label: "Démolition", items: [{ risque: "Chute gravats", mesures: "Évacuer régulièrement les gravats et sécuriser les zones de déchargement.", controles: "Contrôle de l’évacuation des déchets et propreté chantier." }] },
-                    "trav_simult": { label: "Travaux simultanés", items: [{ risque: "Chute objet sur autre équipe", mesures: "Organiser les travaux en coactivité et interdire les passages sous zones de travail.", controles: "Vérification du balisage et coordination entre équipes." }] },
-                    "util_echelle_c": { label: "Utilisation échelle", items: [{ risque: "Chute outil tenu à la main", mesures: "Utiliser des dragonnes ou systèmes de retenue des outils.", controles: "Contrôle des équipements de retenue des outils." }] },
-                    "pass_zone_h": { label: "Passage sous zone hauteur", items: [{ risque: "Heurt par objet tombant", mesures: "Installer des protections collectives et zones interdites sous travaux en hauteur.", controles: "Vérification des filets, plinthes et balisage." }] },
-                    "vent_fort_c": { label: "Vent fort", items: [{ risque: "Envol objets", mesures: "Stabiliser et arrimer les matériaux exposés au vent.", controles: "Contrôle des fixations et surveillance météo." }] },
-                    "nettoyage_c": { label: "Nettoyage chantier", items: [{ risque: "Chute objets mal stockés", mesures: "Prévoir un stockage organisé et sécurisé des matériaux et outils.", controles: "Inspection régulière des zones de stockage et rangement." }] }
-                }
-            },
-            "engin_materiel": {
-                label: "Engin, matériel & produit",
-                sources: {
-                    "conduite_e": { label: "Conduite d’engins de chantier", items: [{ risque: "Collision engin/piéton", mesures: "Mettre en place un plan de circulation séparant les zones piétons et engins.", controles: "Contrôle du balisage, des voies de circulation et du respect des consignes." }] },
-                    "manoeuvre_e": { label: "Manœuvre engins", items: [{ risque: "Angle mort", mesures: "Prévoir une aide-manœuvre et des alarmes de recul sur les engins.", controles: "Vérification des alarmes, caméras et présence d’un signaleur." }] },
-                    "mini_pelle": { label: "Utilisation mini-pelle", items: [{ risque: "Renversement engin", mesures: "Utiliser des engins adaptés au terrain et respecter les charges admissibles.", controles: "Contrôle stabilité terrain et vérification des autorisations conducteurs." }] },
-                    "charg_mat_e": { label: "Chargement/déchargement matériel", items: [{ risque: "Chute de charge", mesures: "Contrôler les accessoires de levage et interdire l’accès sous les charges.", controles: "Inspection des élingues et contrôle des zones interdites." }] },
-                    "grue_e": { label: "Utilisation grue", items: [{ risque: "Rupture élingue", mesures: "Utiliser des élingues conformes et adaptées aux charges levées.", controles: "Vérification périodique des élingues et accessoires de levage." }] },
-                    "chariot_el": { label: "Utilisation chariot élévateur", items: [{ risque: "Basculement", mesures: "Stabiliser les équipements et utiliser des appuis adaptés.", controles: "Contrôle des stabilisateurs et de la surface d’appui." }] },
-                    "nacelle_e": { label: "Travaux avec nacelle", items: [{ risque: "Chute opérateur", mesures: "Installer des accès sécurisés et utiliser les protections antichute.", controles: "Contrôle des garde-corps, harnais et accès équipements." }] },
-                    "outillage_el": { label: "Utilisation outillage électrique", items: [{ risque: "Électrocution", mesures: "Consigner les installations électriques avant intervention.", controles: "Vérification absence tension et contrôle habilitations électriques." }] },
-                    "disqueuse_e": { label: "Utilisation disqueuse", items: [{ risque: "Coupure / projection", mesures: "Utiliser des outils équipés de carters de protection.", controles: "Contrôle des protections et état des outils." }] },
-                    "marteau_p_e": { label: "Utilisation marteau-piqueur", items: [{ risque: "Vibrations", mesures: "Limiter le temps d’utilisation des équipements vibrants.", controles: "Contrôle de l’exposition et rotation du personnel." }] },
-                    "compresseur_e": { label: "Utilisation compresseur", items: [{ risque: "Rupture flexible", mesures: "Contrôler régulièrement l’état des flexibles hydrauliques.", controles: "Inspection visuelle des flexibles et raccords avant utilisation." }] },
-                    "maintenance_e": { label: "Maintenance matériel", items: [{ risque: "Démarrage intempestif", mesures: "Mettre en place une procédure de consignation des équipements.", controles: "Vérification des procédures de consignation et verrouillage." }] },
-                    "bout_gaz": { label: "Manipulation bouteilles gaz", items: [{ risque: "Explosion / incendie", mesures: "Stocker les produits inflammables dans des zones sécurisées.", controles: "Contrôle extincteurs, stockage et permis feu." }] },
-                    "carburants": { label: "Utilisation carburants", items: [{ risque: "Inflammation", mesures: "Éloigner toute source de chaleur des produits inflammables.", controles: "Vérification des zones de stockage et signalisation danger." }] },
-                    "chimiques_e": { label: "Produits chimiques chantier", items: [{ risque: "Contact produit dangereux", mesures: "Mettre à disposition les FDS et utiliser des EPI adaptés.", controles: "Contrôle présence FDS et port des protections individuelles." }] },
-                    "ciment_adj": { label: "Ciment et adjuvants", items: [{ risque: "Brûlure chimique", mesures: "Prévoir des moyens de rinçage et protections chimiques adaptées.", controles: "Vérification des douches oculaires et EPI chimiques." }] },
-                    "peint_solv": { label: "Peintures / solvants", items: [{ risque: "Inhalation vapeurs", mesures: "Assurer une ventilation adaptée des zones de travail.", controles: "Contrôle ventilation et port des protections respiratoires." }] },
-                    "nettoyage_mat": { label: "Nettoyage matériel", items: [{ risque: "Projection produit", mesures: "Utiliser des écrans de protection et équipements adaptés.", controles: "Contrôle des écrans et protections individuelles." }] },
-                    "transp_manuel": { label: "Transport matériel manuel", items: [{ risque: "TMS", mesures: "Limiter les manutentions manuelles et utiliser des aides mécaniques.", controles: "Contrôle des manutentions et organisation du poste de travail." }] },
-                    "scie_circ": { label: "Utilisation scie circulaire", items: [{ risque: "Coupure grave", mesures: "Utiliser des équipements de protection adaptés aux travaux de coupe.", controles: "Contrôle des gants anticoupure et outils utilisés." }] },
-                    "stockage_mat_e": { label: "Stockage matériel", items: [{ risque: "Chute d’objets", mesures: "Sécuriser les zones de stockage et travaux en hauteur.", controles: "Vérification des protections collectives et du rangement." }] },
-                    "flex_hydr": { label: "Flexible hydraulique", items: [{ risque: "Rupture sous pression", mesures: "Contrôler les équipements sous pression avant utilisation.", controles: "Inspection des flexibles, raccords et soupapes de sécurité." }] },
-                    "batterie_engin": { label: "Batterie engin", items: [{ risque: "Projection acide", mesures: "Utiliser des protections chimiques adaptées et procédures sécurisées.", controles: "Vérification des EPI chimiques et des zones de manipulation." }] },
-                    "bruit_engins_e": { label: "Bruit engins chantier", items: [{ risque: "Atteinte auditive", mesures: "Fournir des protections auditives adaptées aux opérateurs.", controles: "Contrôle du port des protections auditives et exposition bruit." }] },
-                    "gaz_echap": { label: "Gaz échappement engins", items: [{ risque: "Inhalation fumées", mesures: "Ventiler les zones de travail et limiter l’exposition aux fumées.", controles: "Contrôle de la ventilation et des protections respiratoires." }] }
-                }
-            },
-            "techniques_elec": {
-                label: "Techniques électriques",
-                sources: {
-                    "sous_tension": { label: "Travaux sur installation sous tension", items: [{ risque: "Contact électrique direct", mesures: "Mettre hors tension les installations avant toute intervention et appliquer une procédure de consignation.", controles: "Vérification d’absence de tension et contrôle des consignations." }] },
-                    "coffret": { label: "Utilisation coffret chantier", items: [{ risque: "Contact indirect", mesures: "Installer des protections différentielles et assurer la mise à la terre des équipements.", controles: "Contrôle des dispositifs différentiels et vérification de la terre." }] },
-                    "rallonges": { label: "Rallonges et câbles électriques", items: [{ risque: "Câble endommagé", mesures: "Protéger les câbles électriques contre les chocs, coupures et passages d’engins.", controles: "Inspection quotidienne des câbles et prises électriques." }] },
-                    "util_outillage_el": { label: "Utilisation outillage électrique", items: [{ risque: "Défaut matériel", mesures: "Utiliser uniquement du matériel conforme et vérifié périodiquement.", controles: "Contrôle des certificats de conformité et inspections régulières." }] },
-                    "lignes_aeriennes": { label: "Travaux près lignes aériennes", items: [{ risque: "Arc électrique", mesures: "Porter les EPI adaptés et respecter les distances de sécurité.", controles: "Vérification des équipements de protection et des habilitations." }] },
-                    "cables_sol": { label: "Passage câbles au sol", items: [{ risque: "Trébuchement", mesures: "Ranger et protéger les câbles au sol afin d’éviter les obstacles.", controles: "Contrôle du rangement chantier et des passages sécurisés." }] },
-                    "raccordement_tab": { label: "Raccordement tableau électrique", items: [{ risque: "Court-circuit", mesures: "Installer protections adaptées et éviter les surcharges électriques.", controles: "Vérification des disjoncteurs et protections électriques." }] },
-                    "groupe_elec": { label: "Utilisation groupe électrogène", items: [{ risque: "Intoxication fumées", mesures: "Présenter une ventilation adaptée lors des interventions électriques.", controles: "Contrôle du système de ventilation et des équipements respiratoires." }] },
-                    "maint_elec": { label: "Maintenance électrique", items: [{ risque: "Remise sous tension accidentelle", mesures: "Appliquer une procédure stricte de consignation et verrouillage.", controles: "Contrôle des cadenas de consignation et autorisations d’intervention." }] },
-                    "milieu_humide": { label: "Travail en milieu humide", items: [{ risque: "Conductivité accrue", mesures: "Éviter les interventions en milieu humide sans protections adaptées.", controles: "Vérification des conditions de travail et matériel IP adapté." }] },
-                    "percage_cables": { label: "Perçage proche câbles", items: [{ risque: "Percement réseau", mesures: "Réaliser un repérage préalable des réseaux avant percement ou forage.", controles: "Contrôle des plans réseaux et marquage des zones sensibles." }] },
-                    "armoires_ouvertes": { label: "Armoires électriques ouvertes", items: [{ risque: "Contact pièces nues", mesures: "Installer des protections physiques sur les parties sous tension accessibles.", controles: "Inspection des coffrets et protections électriques." }] },
-                    "trav_nuit_el": { label: "Travaux de nuit", items: [{ risque: "Mauvaise visibilité", mesures: "Assurer un éclairage suffisant des zones d’intervention.", controles: "Vérification du fonctionnement de l’éclairage chantier." }] },
-                    "ecl_chantier": { label: "Utilisation éclairage chantier", items: [{ risque: "Défaut isolation", mesures: "Contrôler régulièrement l’état des isolants et équipements électriques.", controles: "Inspection des gaines, câbles et matériels isolants." }] },
-                    "bat_chargeurs": { label: "Batteries et chargeurs", items: [{ risque: "Projection acide", mesures: "Manipuler les batteries et produits chimiques avec protections adaptées.", controles: "Vérification des EPI chimiques et présence moyens de rinçage." }] },
-                    "surcharge": { label: "Surcharge circuit", items: [{ risque: "Échauffement", mesures: "Éviter les surcharges et assurer une ventilation suffisante des équipements.", controles: "Contrôle de température des installations et ventilation." }] },
-                    "eau_inst": { label: "Présence eau près installation", items: [{ risque: "Court-circuit", mesures: "Utiliser des équipements adaptés à la puissance demandée.", controles: "Contrôle des branchements et protections électriques." }] },
-                    "transformateurs": { label: "Utilisation transformateurs", items: [{ risque: "Défaut matériel", mesures: "Retirer immédiatement du service tout matériel défectueux.", controles: "Vérification avant utilisation et suivi maintenance." }] },
-                    "coactivite_el": { label: "Coactivité chantier", items: [{ risque: "Détérioration câbles", mesures: "Ranger correctement les câbles et éviter les écrasements.", controles: "Contrôle visuel quotidien des câbles et protections mécaniques." }] },
-                    "non_habilite": { label: "Intervention non habilitée", items: [{ risque: "Mauvaise manipulation", mesures: "Réserver les interventions électriques au personnel habilité et formé.", controles: "Vérification des habilitations et contrôle des pratiques terrain." }] }
-                }
-            },
-            "proximite_voirie": {
-                label: "Proximité voirie",
-                sources: {
-                    "bord_route": { label: "Chantier en bord de route", items: [{ risque: "Collision avec véhicule", mesures: "Mettre en place un balisage et une signalisation réglementaire autour du chantier.", controles: "Contrôle quotidien du balisage et de la signalisation temporaire." }] },
-                    "circ_dense": { label: "Circulation dense", items: [{ risque: "Heurt par usager", mesures: "Séparer physiquement les zones chantier de la circulation publique.", controles: "Vérification des barrières et protections de séparation." }] },
-                    "travers_chaussee": { label: "Traversée chaussée", items: [{ risque: "Accident piéton", mesures: "Prévoir des cheminements piétons sécurisés et clairement signalés.", controles: "Contrôle des accès piétons et des déviations mises en place." }] },
-                    "ent_sort_v": { label: "Entrée/sortie chantier", items: [{ risque: "Collision engins/véhicules", mesures: "Organiser les entrées et sorties de chantier avec un plan de circulation.", controles: "Vérification des accès chantier et circulation des engins." }] },
-                    "charg_voirie": { label: "Chargement/déchargement voirie", items: [{ risque: "Heurt par véhicule", mesures: "Délimiter les zones de travail et renforcer la visibilité du personnel.", controles: "Contrôle du port des gilets haute visibilité et du balisage." }] },
-                    "manoeuvre_v": { label: "Manœuvre engins chantier", items: [{ risque: "Angle mort", mesures: "Prévoir une aide-manœuvre et des alarmes de recul pour les engins.", controles: "Vérification des alarmes, caméras et présence signaleur." }] },
-                    "reduc_voies": { label: "Réduction voies circulation", items: [{ risque: "Accrochage véhicules", mesures: "Installer une signalisation temporaire adaptée aux conditions de circulation.", controles: "Contrôle de la signalisation et de sa visibilité." }] },
-                    "trav_nuit_v": { label: "Travaux de nuit", items: [{ risque: "Mauvaise visibilité", mesures: "Renforcer l’éclairage du chantier et utiliser des dispositifs réfléchissants.", controles: "Vérification du fonctionnement des éclairages chantier." }] },
-                    "trav_pluie_v": { label: "Travaux sous pluie", items: [{ risque: "Glissade / perte contrôle", mesures: "Maintenir les accès propres et sécurisés, notamment par mauvais temps.", controles: "Contrôle du nettoyage et de l’état des chaussées." }] },
-                    "balisage_insuf": { label: "Utilisation balisage insuffisant", items: [{ risque: "Intrusion véhicules", mesures: "Installer des barrières et dispositifs empêchant l’accès au chantier.", controles: "Vérification des protections physiques et accès sécurisés." }] },
-                    "urg_voirie": { label: "Intervention urgence voirie", items: [{ risque: "Stress / précipitation", mesures: "Organiser les interventions afin d’éviter les situations d’urgence improvisées.", controles: "Contrôle du respect des procédures et coordination chantier." }] },
-                    "tranchee_voirie": { label: "Ouverture tranchée voirie", items: [{ risque: "Chute usager", mesures: "Sécuriser les tranchées et ouvertures par des protections adaptées.", controles: "Contrôle des garde-corps, plaques et barrières de sécurité." }] },
-                    "pieton_prox": { label: "Piétons proches chantier", items: [{ risque: "Heurt matériel", mesures: "Organiser le stockage du matériel hors des zones de circulation.", controles: "Vérification des zones de stockage et encombrements." }] },
-                    "grue_voirie": { label: "Utilisation grue près voirie", items: [{ risque: "Chute charge sur circulation", mesures: "Interdire la circulation sous les opérations de levage.", controles: "Contrôle des zones interdites et des manœuvres de levage." }] },
-                    "stock_mat_v": { label: "Stockage matériel voirie", items: [{ risque: "Obstacle circulation", mesures: "Maintenir les voies publiques dégagées et correctement signalées.", controles: "Contrôle des obstacles et nettoyage des accès." }] },
-                    "pouss_voirie": { label: "Poussières chantier", items: [{ risque: "Réduction visibilité", mesures: "Limiter les poussières et projections par arrosage ou nettoyage.", controles: "Contrôle de l’arrosage et visibilité des accès." }] },
-                    "bruit_circ": { label: "Bruit circulation", items: [{ risque: "Mauvaise communication", mesures: "Prévoir des moyens de communication adaptés entre équipes et conducteurs.", controles: "Vérification des radios, signaux et briefings sécurité." }] },
-                    "prox_carrefour": { label: "Travaux proches carrefour", items: [{ risque: "Risque multiple collision", mesures: "Renforcer la signalisation dans les zones complexes ou à fort trafic.", controles: "Contrôle de la signalisation renforcée et circulation chantier." }] },
-                    "recul_engins_v": { label: "Recul engins chantier", items: [{ risque: "Heurt usager", mesures: "Mettre en place des déviations et protections pour les usagers.", controles: "Vérification des déviations et sécurisation des passages." }] },
-                    "meteo_v": { label: "Conditions météo", items: [{ risque: "Perte adhérence", mesures: "Adapter la circulation aux conditions climatiques et nettoyer les voiries.", controles: "Contrôle de l’état des chaussées et application des consignes météo." }] }
-                }
-            },
-            "organisation_chantier": {
-                label: "Organisation chantier",
-                sources: {
-                    "mauvaise_org": { label: "Mauvaise organisation générale", items: [{ risque: "Désordre chantier", mesures: "Maintenir le chantier propre et organiser les zones de stockage.", controles: "Contrôle quotidien du rangement et des accès chantier." }] },
-                    "coactivite_org": { label: "Coactivité entreprises", items: [{ risque: "Interférence travaux", mesures: "Planifier les interventions et coordonner les entreprises présentes.", controles: "Réunions de coordination SPS et suivi planning." }] },
-                    "circ_interne_org": { label: "Circulation interne", items: [{ risque: "Collision engins/piétons", mesures: "Mettre en place un plan de circulation séparant piétons et engins.", controles: "Vérification du balisage et des cheminements sécurisés." }] },
-                    "acces_non_ctrl": { label: "Accès chantier non contrôlé", items: [{ risque: "Intrusion", mesures: "Clôturer le chantier et contrôler les accès.", controles: "Contrôle des clôtures et du registre des accès." }] },
-                    "stockage_org": { label: "Stockage matériaux", items: [{ risque: "Chute matériel", mesures: "Organiser un stockage stable et sécurisé des matériaux.", controles: "Inspection des zones de stockage et stabilité des charges." }] },
-                    "mauvais_rang": { label: "Mauvais rangement chantier", items: [{ risque: "Chute plain-pied", mesures: "Maintenir les circulations dégagées et propres.", controles: "Contrôle du nettoyage et de l’éclairage des accès." }] },
-                    "signal_insuf": { label: "Signalisation insuffisante", items: [{ risque: "Mauvaise information", mesures: "Afficher clairement les consignes et plans de sécurité.", controles: "Vérification des affichages réglementaires." }] },
-                    "abs_briefing": { label: "Absence briefing sécurité", items: [{ risque: "Méconnaissance risques", mesures: "Réaliser un accueil sécurité et des briefings réguliers.", controles: "Contrôle des présences aux formations et causeries sécurité." }] },
-                    "simult_h_sol": { label: "Travail simultané hauteur/sol", items: [{ risque: "Chute objet", mesures: "Installer des protections collectives et baliser les zones exposées.", controles: "Contrôle des filets, plinthes et zones interdites." }] },
-                    "zones_non_bal": { label: "Zones dangereuses non balisées", items: [{ risque: "Intrusion accidentelle", mesures: "Délimiter et signaler les zones dangereuses.", controles: "Vérification du balisage et des barrières de sécurité." }] },
-                    "manque_ecl": { label: "Manque éclairage chantier", items: [{ risque: "Mauvaise visibilité", mesures: "Installer un éclairage suffisant dans les zones de travail.", controles: "Contrôle du fonctionnement des éclairages chantier." }] },
-                    "meteo_org": { label: "Conditions météo", items: [{ risque: "Désorganisation", mesures: "Adapter le planning et assurer le suivi des interventions.", controles: "Contrôle du planning chantier et coordination quotidienne." }] },
-                    "gest_dechets": { label: "Gestion déchets insuffisante", items: [{ risque: "Coupures, incendie", mesures: "Évacuer régulièrement les déchets et sécuriser les matériaux dangereux.", controles: "Vérification du rangement et présence extincteurs." }] },
-                    "prod_dang_stock": { label: "Produits dangereux mal stockés", items: [{ risque: "Incendie / intoxication", mesures: "Stocker les produits dangereux conformément aux FDS.", controles: "Contrôle des zones de stockage et ventilation." }] },
-                    "abs_plan_sec": { label: "Absence plan secours", items: [{ risque: "Retard intervention", mesures: "Maintenir les accès secours libres et prévoir les procédures d’urgence.", controles: "Vérification des accès secours et affichage des consignes." }] },
-                    "mauvaise_com": { label: "Mauvaise communication", items: [{ risque: "Erreur manœuvre", mesures: "Organiser des briefings et assurer une communication adaptée.", controles: "Contrôle des moyens de communication et procédures." }] },
-                    "acces_sec_obstrues": { label: "Accès secours obstrués", items: [{ risque: "Difficulté évacuation", mesures: "Maintenir les voies d’évacuation dégagées et balisées.", controles: "Inspection des accès d’évacuation et issues secours." }] },
-                    "pers_non_forme": { label: "Personnel non formé", items: [{ risque: "Mauvaise utilisation matériel", mesures: "Former le personnel à l’utilisation correcte des équipements.", controles: "Vérification des habilitations et contrôles terrain." }] },
-                    "fatigue_surcharge": { label: "Fatigue / surcharge travail", items: [{ risque: "Inattention", mesures: "Respecter les temps de pause et limiter la fatigue.", controles: "Contrôle des horaires et rotation du personnel." }] },
-                    "travaux_non_aut": { label: "Travaux non autorisés", items: [{ risque: "Intervention dangereuse", mesures: "Mettre en place des autorisations de travail spécifiques.", controles: "Contrôle des permis de travail et procédures sécurité." }] }
-                }
-            },
-            "conditions_climatiques": {
-                label: "Conditions climatiques",
-                sources: {
-                    "pluie_sol": { label: "Forte pluie - Sol", items: [{ risque: "Sol glissant", mesures: "Nettoyer et sécuriser les accès en cas d’intempéries.", controles: "Contrôle quotidien des cheminements et accès chantier." }] },
-                    "pluie_fouille": { label: "Forte pluie - Fouilles", items: [{ risque: "Inondation fouilles", mesures: "Prévoir un pompage et drainage des fouilles.", controles: "Contrôle des systèmes de pompage et état des fouilles." }] },
-                    "vent_chute": { label: "Vent fort - Chute d'objets", items: [{ risque: "Chute d’objets", mesures: "Suspendre les travaux en hauteur en cas de vent fort.", controles: "Contrôle météo et application des consignes d’arrêt." }] },
-                    "vent_deseq": { label: "Vent fort - Déséquilibre", items: [{ risque: "Déséquilibre travail hauteur", mesures: "Arrêter les travaux en hauteur lors de conditions dangereuses.", controles: "Vérification bulletins météo et contrôle des accès en hauteur." }] },
-                    "temp_elevee": { label: "Température élevée", items: [{ risque: "Coup de chaleur", mesures: "Prévoir hydratation, pauses et adaptation des horaires.", controles: "Contrôle disponibilité eau potable et pauses." }] },
-                    "exp_soleil": { label: "Exposition soleil", items: [{ risque: "Insolation", mesures: "Mettre à disposition des zones ombragées et protections solaires.", controles: "Contrôle des équipements de protection et zones de repos." }] },
-                    "temp_neg": { label: "Température négative", items: [{ risque: "Verglas", mesures: "Déneiger et saler les accès chantier.", controles: "Contrôle de l’état des accès et traitement des surfaces." }] },
-                    "gel_mat": { label: "Gel", items: [{ risque: "Instabilité matériel", mesures: "Vérifier les équipements avant utilisation par mauvais temps.", controles: "Inspection du matériel et des ancrages." }] },
-                    "neige_circ": { label: "Neige", items: [{ risque: "Mauvaise circulation", mesures: "Adapter les déplacements et réduire les vitesses sur chantier.", controles: "Contrôle circulation interne et signalisation." }] },
-                    "brouillard_vis": { label: "Brouillard", items: [{ risque: "Visibilité réduite", mesures: "Renforcer l’éclairage et la signalisation chantier.", controles: "Vérification de la visibilité des zones de travail." }] },
-                    "orage_foudre": { label: "Orage", items: [{ risque: "Foudre", mesures: "Arrêter les travaux extérieurs en cas d’orage.", controles: "Contrôle météo et application des procédures d’arrêt." }] },
-                    "orage_grue": { label: "Orage près grues", items: [{ risque: "Impact foudre", mesures: "Mettre hors service les équipements sensibles pendant l’orage.", controles: "Vérification arrêt des équipements et sécurisation chantier." }] },
-                    "chaleur_fatigue": { label: "Chaleur excessive", items: [{ risque: "Fatigue", mesures: "Organiser une rotation du personnel et des pauses régulières.", controles: "Contrôle temps de travail et état du personnel." }] },
-                    "froid_intense": { label: "Froid intense", items: [{ risque: "Hypothermie", mesures: "Fournir des vêtements adaptés et limiter le temps d’exposition.", controles: "Vérification des EPI et pauses en zone chauffée." }] },
-                    "humidite_elec": { label: "Humidité importante", items: [{ risque: "Risque électrique", mesures: "Contrôler les installations électriques exposées à l’humidité.", controles: "Vérification des coffrets et protections différentielles." }] },
-                    "vent_echaf": { label: "Vent sur échafaudage", items: [{ risque: "Instabilité structure", mesures: "Contrôler les ancrages et structures exposées au vent.", controles: "Inspection des échafaudages et équipements extérieurs." }] },
-                    "intemperies_g": { label: "Intempéries générales", items: [{ risque: "Retard chantier", mesures: "Adapter le planning selon les conditions météo.", controles: "Suivi météo quotidien et mise à jour planning." }] },
-                    "poussiere_sec": { label: "Poussières par temps sec", items: [{ risque: "Inhalation", mesures: "Limiter les poussières par arrosage et ventilation adaptée.", controles: "Contrôle arrosage chantier et port des protections respiratoires." }] },
-                    "uv_prolonges": { label: "UV prolongés", items: [{ risque: "Atteinte peau/yeux", mesures: "Prévoir des protections solaires et lunettes adaptées.", controles: "Contrôle du port des EPI et disponibilité protections." }] },
-                    "meteo_var": { label: "Conditions météo variables", items: [{ risque: "Mauvaise anticipation", mesures: "Assurer un suivi météo quotidien avant démarrage des travaux.", controles: "Vérification des bulletins météo et diffusion des consignes." }] }
-                }
-            },
-            "coactivity": {
-                label: "Coactivité",
-                sources: {
-                    "trav_sim_ent": { label: "Travaux simultanés plusieurs entreprises", items: [{ risque: "Interférence activités", mesures: "Organiser les interventions par zones et coordonner les entreprises.", controles: "Réunions de coordination SPS et suivi planning." }] },
-                    "trav_haut_equipes": { label: "Travaux en hauteur au-dessus d’autres équipes", items: [{ risque: "Chute d’objets", mesures: "Installer des protections collectives et baliser les zones exposées.", controles: "Contrôle filets, plinthes et zones interdites." }] },
-                    "circ_eng_piet": { label: "Circulation engins et piétons", items: [{ risque: "Collision", mesures: "Définir un plan de circulation commun à toutes les entreprises.", controles: "Vérification du balisage et des circulations." }] },
-                    "elec_autres_corps": { label: "Travaux électriques proches autres corps métier", items: [{ risque: "Contact accidentel", mesures: "Délimiter les zones dangereuses et contrôler les accès.", controles: "Contrôle des barrières et signalisation." }] },
-                    "sim_grue_nacelle": { label: "Utilisation simultanée grues et nacelles", items: [{ risque: "Collision équipements", mesures: "Organiser les manœuvres et définir les zones d’évolution.", controles: "Contrôle des zones engins et communication équipes." }] },
-                    "partage_acces": { label: "Partage accès chantier", items: [{ risque: "Encombrement", mesures: "Maintenir les circulations dégagées et organiser le stockage.", controles: "Inspection quotidienne du rangement chantier." }] },
-                    "superp_travaux": { label: "Superposition travaux", items: [{ risque: "Chute matériaux", mesures: "Sécuriser les stockages et interdire les passages sous charges.", controles: "Contrôle stabilité stockage et balisage." }] },
-                    "util_prod_dang": { label: "Utilisation produits dangereux", items: [{ risque: "Exposition tiers", mesures: "Informer les entreprises présentes des risques spécifiques.", controles: "Vérification des accueils sécurité et briefings." }] },
-                    "trav_bruyants_sim": { label: "Travaux bruyants simultanés", items: [{ risque: "Mauvaise communication", mesures: "Mettre en place des moyens de communication adaptés.", controles: "Contrôle radios, consignes et coordination terrain." }] },
-                    "maint_pendant_trav": { label: "Intervention maintenance pendant travaux", items: [{ risque: "Démarrage intempestif", mesures: "Appliquer les procédures de consignation des équipements.", controles: "Vérification des consignations et verrouillages." }] },
-                    "soudure_inflam": { label: "Travaux soudure proches matériaux inflammables", items: [{ risque: "Incendie", mesures: "Organiser les permis feu et sécuriser les zones de travaux à chaud.", controles: "Contrôle extincteurs et permis feu." }] },
-                    "entreprises_ext": { label: "Présence entreprises extérieures", items: [{ risque: "Méconnaissance site", mesures: "Réaliser un accueil sécurité obligatoire avant intervention.", controles: "Vérification des attestations d’accueil sécurité." }] },
-                    "espace_reduit": { label: "Travaux en espace réduit", items: [{ risque: "Gêne circulation", mesures: "Définir des cheminements sécurisés et séparés.", controles: "Contrôle circulation et accès chantier." }] },
-                    "simult_engins": { label: "Utilisation simultanée engins", items: [{ risque: "Heurt engins", mesures: "Prévoir un aide-manœuvre pour les déplacements d’engins.", controles: "Vérification présence signaleur et alarmes recul." }] },
-                    "evac_dechets": { label: "Évacuation déchets chantier", items: [{ risque: "Obstruction voies", mesures: "Maintenir libres les accès et voies d’évacuation.", controles: "Inspection des issues secours et circulations." }] },
-                    "nuit_jour_sim": { label: "Travaux de nuit et jour simultanés", items: [{ risque: "Mauvaise visibilité", mesures: "Installer un éclairage renforcé dans les zones communes.", controles: "Contrôle éclairage chantier et visibilité balisage." }] },
-                    "coact_voirie": { label: "Coactivité avec voirie publique", items: [{ risque: "Collision usagers", mesures: "Renforcer la signalisation et organiser les flux de circulation.", controles: "Contrôle signalisation et circulation interne." }] },
-                    "sous_charge_susp": { label: "Intervention sous charge suspendue", items: [{ risque: "Écrasement", mesures: "Délimiter les zones de manœuvre et interdire les accès.", controles: "Contrôle balisage et respect zones interdites." }] },
-                    "echaf_partage": { label: "Utilisation échafaudage partagé", items: [{ risque: "Surcharge / chute", mesures: "Respecter les charges admissibles des plateformes et équipements.", controles: "Vérification des charges et stabilité équipements." }] },
-                    "modif_inst_prov": { label: "Modification installation provisoire", items: [{ risque: "Risque électrique", mesures: "Consigner les installations avant toute intervention commune.", controles: "Contrôle consignation et habilitations électriques." }] }
-                }
-            },
-            "manutention_mat": {
-                label: "Manutention matériel & produit",
-                sources: {
-                    "sans_autorisation": { label: "Utilisation matériel sans autorisation", items: [{ risque: "Mauvaise manipulation", mesures: "Former le personnel aux gestes et postures adaptés.", controles: "Contrôle des formations et observation terrain." }] },
-                    "sans_formation": { label: "Conduite engin sans formation", items: [{ risque: "Perte contrôle engin", mesures: "Utiliser des engins adaptés et conducteurs habilités.", controles: "Vérification autorisations et état des engins." }] },
-                    "non_conforme": { label: "Utilisation machine non conforme", items: [{ risque: "Défaillance technique", mesures: "Réaliser des contrôles périodiques des équipements.", controles: "Vérification maintenance et contrôles réglementaires." }] },
-                    "defectueux": { label: "Utilisation matériel défectueux", items: [{ risque: "Panne ou rupture", mesures: "Contrôler le matériel avant chaque utilisation.", controles: "Inspection visuelle avant démarrage." }] },
-                    "sans_notice": { label: "Emploi matériel sans notice", items: [{ risque: "Mauvaise utilisation", mesures: "Respecter les notices et consignes d’utilisation.", controles: "Contrôle des pratiques et affichage consignes." }] },
-                    "pret_entreprises": { label: "Prêt matériel entre entreprises", items: [{ risque: "Méconnaissance fonctionnement", mesures: "Former les opérateurs aux équipements utilisés.", controles: "Vérification habilitations et formations." }] },
-                    "sans_vgp": { label: "Utilisation appareil levage sans VGP", items: [{ risque: "Rupture charge", mesures: "Utiliser des accessoires de levage conformes.", controles: "Contrôle des élingues et accessoires." }] },
-                    "out_elec_def": { label: "Utilisation outillage électrique", items: [{ risque: "Défaut isolation", mesures: "Vérifier l’état des équipements électriques.", controles: "Inspection des câbles et protections électriques." }] },
-                    "nacelle_sans_aut": { label: "Utilisation nacelle sans autorisation", items: [{ risque: "Chute hauteur", mesures: "Installer protections collectives et équipements antichute.", controles: "Contrôle garde-corps et harnais." }] },
-                    "disq_sans_prot": { label: "Utilisation disqueuse sans protection", items: [{ risque: "Projection fragments", mesures: "Utiliser des carters et EPI adaptés.", controles: "Contrôle protections outils et EPI." }] },
-                    "maint_non_aut": { label: "Maintenance non autorisée", items: [{ risque: "Démarrage intempestif", mesures: "Appliquer les procédures de consignation.", controles: "Vérification verrouillage équipements." }] },
-                    "chem_sans_val": { label: "Utilisation produit chimique sans validation", items: [{ risque: "Exposition dangereuse", mesures: "Limiter l’exposition et prévoir les EPI adaptés.", controles: "Contrôle port EPI et conditions de travail." }] },
-                    "modif_materiel": { label: "Modification matériel chantier", items: [{ risque: "Suppression sécurité", mesures: "Interdire toute neutralisation des dispositifs de sécurité.", controles: "Vérification dispositifs de sécurité." }] },
-                    "mat_pers_externe": { label: "Utilisation matériel par personnel externe", items: [{ risque: "Méconnaissance risques", mesures: "Réaliser des briefings sécurité réguliers.", controles: "Contrôle des causeries sécurité." }] },
-                    "simult_plusieurs_mat": { label: "Travail simultané avec plusieurs matériels", items: [{ risque: "Interférence engins", mesures: "Organiser un plan de circulation chantier.", controles: "Vérification des flux engins/piétons." }] },
-                    "mauvais_etat": { label: "Utilisation matériel en mauvais état", items: [{ risque: "Rupture composant", mesures: "Vérifier périodiquement les composants sensibles.", controles: "Contrôle maintenance et usure pièces." }] },
-                    "mat_sous_intemperies": { label: "Utilisation équipements sous intempéries", items: [{ risque: "Instabilité matériel", mesures: "Stabiliser les équipements avant utilisation.", controles: "Inspection des appuis et stabilisateurs." }] },
-                    "abs_ctrl_journalier": { label: "Absence contrôle journalier", items: [{ risque: "Défaut non détecté", mesures: "Réaliser des check-lists avant démarrage.", controles: "Vérification check-lists remplies." }] },
-                    "mat_non_adapte": { label: "Utilisation matériel non adapté", items: [{ risque: "Surcharge / mauvaise utilisation", mesures: "Respecter les capacités maximales des équipements.", controles: "Contrôle charges admissibles." }] },
-                    "pers_non_informe": { label: "Personnel non informé", items: [{ risque: "Mauvaise réaction", mesures: "Former les équipes aux procédures d’urgence.", controles: "Vérification exercices et consignes sécurité." }] }
-                }
-            },
-            "hvac_sanitaires": {
-                label: "Techniques HVAC-Sanitaires",
-                sources: {
-                    "gaines_hvac": { label: "Installation gaines HVAC", items: [{ risque: "Travail en hauteur", mesures: "Installer des échafaudages conformes et protections antichute.", controles: "Contrôle échafaudages et harnais." }] },
-                    "cond_sanitaires": { label: "Pose conduites sanitaires", items: [{ risque: "Manutention charges", mesures: "Utiliser des aides mécaniques de levage.", controles: "Vérification des moyens de manutention." }] },
-                    "soudage_tuyau": { label: "Travaux de soudage tuyauterie", items: [{ risque: "Brûlure / incendie", mesures: "Mettre en place un permis feu et extincteurs adaptés.", controles: "Contrôle extincteurs et permis feu." }] },
-                    "outils_electro": { label: "Utilisation outils électroportatifs", items: [{ risque: "Coupure / projection", mesures: "Utiliser des outils avec protections adaptées.", controles: "Contrôle carters et EPI." }] },
-                    "raccord_hvac": { label: "Raccordement équipements HVAC", items: [{ risque: "Risque électrique", mesures: "Consigner les installations avant intervention.", controles: "Vérification absence tension et consignation." }] },
-                    "mise_pression": { label: "Mise sous pression réseaux", items: [{ risque: "Éclatement canalisation", mesures: "Contrôler la pression avant mise en service.", controles: "Vérification essais et raccordements." }] },
-                    "locaux_tech": { label: "Travaux en locaux techniques", items: [{ risque: "Atmosphère confinée", mesures: "Assurer ventilation et contrôle atmosphérique.", controles: "Contrôle ventilation et détecteurs gaz." }] },
-                    "prod_chim_hvac": { label: "Utilisation produits chimiques", items: [{ risque: "Inhalation / contact", mesures: "Utiliser les EPI adaptés et consulter les FDS.", controles: "Contrôle port EPI et disponibilité FDS." }] },
-                    "groupes_vent": { label: "Installation groupes ventilation", items: [{ risque: "Levage matériel lourd", mesures: "Employer des moyens de levage adaptés.", controles: "Contrôle accessoires et capacité levage." }] },
-                    "decoupe_tuyau": { label: "Découpe tuyauteries", items: [{ risque: "Projection particules", mesures: "Porter lunettes et écrans de protection.", controles: "Vérification EPI et protections collectives." }] },
-                    "faux_plafonds": { label: "Travaux faux plafonds", items: [{ risque: "Chute hauteur", mesures: "Installer garde-corps et lignes de vie.", controles: "Contrôle protections antichute." }] },
-                    "isolation_therm": { label: "Isolation thermique", items: [{ risque: "Contact fibres", mesures: "Limiter l’exposition et utiliser protections respiratoires.", controles: "Contrôle port masques et confinement zones." }] },
-                    "mise_serv_hvac": { label: "Mise en service HVAC", items: [{ risque: "Bruit équipements", mesures: "Fournir des protections auditives adaptées.", controles: "Contrôle exposition bruit et port EPI." }] },
-                    "gaz_refrig": { label: "Utilisation gaz réfrigérant", items: [{ risque: "Fuite gaz", mesures: "Contrôler l’étanchéité des installations.", controles: "Vérification détecteurs et essais étanchéité." }] },
-                    "interv_chaudiere": { label: "Intervention sur chaudière", items: [{ risque: "Brûlure", mesures: "Porter des gants et protections thermiques.", controles: "Contrôle EPI et procédures travail chaud." }] },
-                    "travaux_sanit": { label: "Travaux sanitaires", items: [{ risque: "Contact eaux usées", mesures: "Renforcer les règles d’hygiène et protections adaptées.", controles: "Contrôle nettoyage et désinfection." }] },
-                    "coactivite_hvac": { label: "Travail en coactivité", items: [{ risque: "Collision / interférence", mesures: "Organiser les interventions avec coordination chantier.", controles: "Réunions coordination et suivi planning." }] },
-                    "echelle_hvac": { label: "Utilisation échelle", items: [{ risque: "Chute", mesures: "Maintenir les accès propres et sécurisés.", controles: "Contrôle rangement et éclairage." }] },
-                    "stockage_hvac": { label: "Stockage matériel HVAC", items: [{ risque: "Chute matériel", mesures: "Sécuriser les outils et matériaux en hauteur.", controles: "Vérification filets et attaches-outils." }] },
-                    "toiture_hvac": { label: "Travaux en toiture HVAC", items: [{ risque: "Conditions météo", mesures: "Suspendre les travaux extérieurs en cas d’intempéries.", controles: "Contrôle météo quotidien." }] }
-                }
-            },
-            "impetrants": {
-                label: "Impétrants",
-                sources: {
-                    "cables_elec": { label: "Terrassement à proximité câbles électriques", items: [{ risque: "Contact réseau électrique", mesures: "Réaliser les DICT et respecter les distances de sécurité.", controles: "Vérification plans réseaux et balisage." }] },
-                    "conduite_gaz": { label: "Excavation proche conduite gaz", items: [{ risque: "Percement conduite", mesures: "Localiser précisément les réseaux avant travaux.", controles: "Contrôle détection réseaux et marquage." }] },
-                    "conduite_eau": { label: "Travaux proches conduite eau", items: [{ risque: "Rupture canalisation", mesures: "Effectuer les travaux sensibles manuellement à proximité réseaux.", controles: "Vérification méthodes de terrassement." }] },
-                    "fibre_telecom": { label: "Travaux près fibre/télécom", items: [{ risque: "Coupure réseau", mesures: "Prévoir une coordination avec les gestionnaires réseaux.", controles: "Contrôle autorisations et consignations." }] },
-                    "pelle_meca_imp": { label: "Utilisation pelle mécanique", items: [{ risque: "Arrachement réseau", mesures: "Respecter les distances de sécurité des engins.", controles: "Contrôle circulation engins à proximité réseaux." }] },
-                    "lignes_aer_imp": { label: "Travaux sous lignes aériennes", items: [{ risque: "Arc électrique", mesures: "Utiliser du matériel adapté et personnel habilité.", controles: "Vérification habilitations et EPI électriques." }] },
-                    "fouille_sans_plan": { label: "Fouille sans plan réseau", items: [{ risque: "Réseau non identifié", mesures: "Réaliser une détection préalable avant excavation.", controles: "Contrôle DICT et plans mis à jour." }] },
-                    "engins_lev_imp": { label: "Utilisation engins levage", items: [{ risque: "Contact ligne aérienne", mesures: "Respecter les distances minimales de sécurité.", controles: "Contrôle hauteur engins and balisage." }] },
-                    "forage_imp": { label: "Travaux de forage", items: [{ risque: "Percement conduite enterrée", mesures: "Travailler manuellement à proximité immédiate des réseaux.", controles: "Vérification fouilles manuelles." }] },
-                    "gaz_endommage": { label: "Réseau gaz endommagé", items: [{ risque: "Fuite gaz", mesures: "Prévoir une procédure d’urgence et ventilation adaptée.", controles: "Contrôle détecteurs gaz et consignes sécurité." }] },
-                    "elec_endommage": { label: "Réseau électrique endommagé", items: [{ risque: "Court-circuit", mesures: "Consigner les installations avant intervention.", controles: "Vérification consignation et absence tension." }] },
-                    "trav_man_fouil_imp": { label: "Travail manuel en fouille", items: [{ risque: "Contact accidentel réseau", mesures: "Baliser les zones sensibles et limiter les accès.", controles: "Contrôle signalisation et zones interdites." }] },
-                    "meteo_imp": { label: "Conditions météo défavorables", items: [{ risque: "Mauvaise visibilité réseaux", mesures: "Marquer clairement les réseaux au sol avant travaux.", controles: "Vérification du marquage et plans disponibles." }] },
-                    "coact_concess": { label: "Coactivité avec concessionnaires", items: [{ risque: "Mauvaise coordination", mesures: "Organiser une réunion préalable avec les intervenants.", controles: "Contrôle coordination et diffusion consignes." }] },
-                    "signal_insuff_imp": { label: "Signalisation réseau insuffisante", items: [{ risque: "Erreur excavation", mesures: "Utiliser les plans actualisés et méthodes adaptées.", controles: "Vérification procédures terrassement." }] },
-                    "egouttage_imp": { label: "Travaux à proximité égouttage", items: [{ risque: "Atmosphère dangereuse", mesures: "Contrôler l’atmosphère avant intervention en fouille.", controles: "Vérification détecteurs gaz et ventilation." }] },
-                    "marteau_piq_imp": { label: "Utilisation marteau-piqueur", items: [{ risque: "Rupture conduite", mesures: "Prévoir un arrêt immédiat des travaux en cas d’incident.", controles: "Contrôle application procédure urgence." }] },
-                    "voirie_imp": { label: "Travaux voirie", items: [{ risque: "Circulation proche impétrants", mesures: "Délimiter les zones d’évolution des engins.", controles: "Contrôle circulation et balisage chantier." }] },
-                    "urgence_imp": { label: "Intervention urgence réseau", items: [{ risque: "Stress / précipitation", mesures: "Planifier les travaux et limiter les interventions en urgence.", controles: "Contrôle organisation chantier et briefing sécurité." }] },
-                    "reseau_inconnu": { label: "Réseau inconnu découvert", items: [{ risque: "Réaction inadaptée", mesures: "Former les équipes aux procédures d’urgence et d’évacuation.", controles: "Vérification exercices sécurité et consignes affichées." }] }
+                    "prox_reseaux": { label: "Travaux à proximité réseaux", items: [{ risque: "Contact réseau enterré", mesures: "Réaliser les DICT et localiser précisément les réseaux avant excavation.", controles: "Contrôle des plans réseaux et marquage au sol." }] }
                 }
             }
         };
 
-        // Tableaux de stockage des états cochés
+        // Tableaux d'état pour les filtres actifs
         let checkedMainKeys = [];
         let checkedSourceKeys = [];
-        let checkedRisks = []; // Stocke les noms de risques cochés
+        let checkedRiskNames = [];
 
-        // Éléments DOM
         const mainDropdown = document.getElementById('main-dropdown');
         const sourceDropdown = document.getElementById('source-dropdown');
         const sourceActions = document.getElementById('source-actions');
         const countMain = document.getElementById('count-main');
         const countSource = document.getElementById('count-source');
         const countRisks = document.getElementById('count-risks');
-        const riskSearchInput = document.getElementById('risk-search-input');
+        const tableBody = document.getElementById('table-body');
+        const emptyState = document.getElementById('empty-state');
+        const resultsSection = document.getElementById('results-section');
         const riskMultichoiceList = document.getElementById('risk-multichoice-list');
         const riskLocationBox = document.getElementById('risk-location-box');
         const riskLocationsContainer = document.getElementById('risk-locations-container');
-        const emptyState = document.getElementById('empty-state');
-        const resultsSection = document.getElementById('results-section');
-        const tableBody = document.getElementById('table-body');
 
-        // Extraire la liste unique de tous les risques possibles de la BDD
-        function getAllUniqueRisks() {
-            const risks = new Set();
-            for (const mainKey in database) {
-                for (const srcKey in database[mainKey].sources) {
-                    database[mainKey].sources[srcKey].items.forEach(item => {
-                        risks.add(item.risque);
-                    });
-                }
-            }
-            return Array.from(risks).sort((a, b) => a.localeCompare(b, 'fr'));
-        }
-
-        // 1. Initialise le menu des Activités Générales
         function initMainDropdown() {
             mainDropdown.innerHTML = '';
-            for (const key in database) {
+            Object.keys(database).forEach(key => {
                 const div = document.createElement('div');
-                div.className = "flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded transition-colors";
-                div.innerHTML = `
-                    <input type="checkbox" id="main-${key}" value="${key}" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer">
-                    <label for="main-${key}" class="text-xs font-medium text-slate-700 cursor-pointer select-none flex-grow">${database[key].label}</label>
-                `;
-                div.querySelector('input').addEventListener('change', function() {
-                    handleMainCheckboxChange(this.value, this.checked);
+                div.className = "flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded text-xs transition-colors";
+                div.innerHTML = `<input type="checkbox" id="main-${key}" value="${key}" class="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                 <label for="main-${key}" class="cursor-pointer font-medium select-none text-slate-700 flex-grow">${database[key].label}</label>`;
+                
+                div.querySelector('input').addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        checkedMainKeys.push(key);
+                    } else {
+                        checkedMainKeys = checkedMainKeys.filter(k => k !== key);
+                        Object.keys(database[key].sources).forEach(sKey => {
+                            checkedSourceKeys = checkedSourceKeys.filter(sk => sk !== sKey);
+                        });
+                    }
+                    countMain.textContent = checkedMainKeys.length;
+                    renderSourceDropdown();
+                    renderTable();
                 });
                 mainDropdown.appendChild(div);
-            }
-        }
-
-        // 2. Initialise le multichoix de recherche par risque
-        function initRiskMultichoice() {
-            const allRisks = getAllUniqueRisks();
-            riskMultichoiceList.innerHTML = '';
-            
-            allRisks.forEach((riskName, index) => {
-                const div = document.createElement('div');
-                div.className = "risk-item flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded transition-colors";
-                div.setAttribute('data-risk-name', riskName.toLowerCase());
-                div.innerHTML = `
-                    <input type="checkbox" id="risk-${index}" value="${riskName}" class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500 cursor-pointer">
-                    <label for="risk-${index}" class="text-xs text-slate-700 cursor-pointer select-none flex-grow">${riskName}</label>
-                `;
-                div.querySelector('input').addEventListener('change', function() {
-                    handleRiskCheckboxChange(this.value, this.checked);
-                });
-                riskMultichoiceList.appendChild(div);
-            } );
-        }
-
-        // Filtrage en direct de la liste des risques selon la saisie
-        function filterRiskList() {
-            const query = riskSearchInput.value.toLowerCase();
-            const riskItems = riskMultichoiceList.querySelectorAll('.risk-item');
-            
-            riskItems.forEach(item => {
-                const riskName = item.getAttribute('data-risk-name');
-                if (riskName.includes(query)) {
-                    item.style.display = 'flex';
-                } else {
-                    item.style.display = 'none';
-                }
             });
         }
 
-        // Action lors du clic sur une activité générale
-        function handleMainCheckboxChange(key, isChecked) {
-            if (isChecked) {
-                if (!checkedMainKeys.includes(key)) checkedMainKeys.push(key);
-            } else {
-                checkedMainKeys = checkedMainKeys.filter(k => k !== key);
-                const parentSources = Object.keys(database[key].sources);
-                checkedSourceKeys = checkedSourceKeys.filter(srcKey => !parentSources.includes(srcKey));
-            }
-            countMain.textContent = checkedMainKeys.length;
-            renderSourceDropdown();
-            renderTable();
-        }
-
-        // Génère dynamiquement les sous-activités sources disponibles
         function renderSourceDropdown() {
             if (checkedMainKeys.length === 0) {
                 sourceDropdown.innerHTML = `<div class="text-xs text-slate-400 italic p-1 text-center">Veuillez cocher au moins une activité générale à gauche.</div>`;
                 sourceActions.style.display = 'none';
-                countSource.textContent = '0';
+                checkedSourceKeys = [];
+                countSource.textContent = 0;
                 return;
             }
 
             sourceDropdown.innerHTML = '';
             sourceActions.style.display = 'flex';
 
-            checkedMainKeys.forEach(mainKey => {
-                const sources = database[mainKey].sources;
-                const groupTitle = document.createElement('div');
-                groupTitle.className = "text-[10px] font-bold text-indigo-600 bg-indigo-50/80 px-1.5 py-0.5 rounded mt-2 first:mt-0";
-                groupTitle.textContent = database[mainKey].label.toUpperCase();
-                sourceDropdown.appendChild(groupTitle);
-
-                for (const srcKey in sources) {
-                    const isChecked = checkedSourceKeys.includes(srcKey);
+            checkedMainKeys.forEach(mKey => {
+                const sources = database[mKey].sources;
+                Object.keys(sources).forEach(sKey => {
+                    const isChecked = checkedSourceKeys.includes(sKey);
                     const div = document.createElement('div');
-                    div.className = "flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded transition-colors pl-3";
-                    div.innerHTML = `
-                        <input type="checkbox" id="src-${srcKey}" value="${srcKey}" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
-                        <label for="src-${srcKey}" class="text-xs text-slate-700 cursor-pointer select-none flex-grow">${sources[srcKey].label}</label>
-                    `;
-                    div.querySelector('input').addEventListener('change', function() {
-                        handleSourceCheckboxChange(this.value, this.checked);
+                    div.className = "flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded text-xs transition-colors";
+                    div.innerHTML = `<input type="checkbox" id="source-${sKey}" value="${sKey}" ${isChecked ? 'checked' : ''} class="rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                                     <label for="source-${sKey}" class="cursor-pointer text-slate-700 select-none flex-grow">
+                                        <span class="text-[10px] uppercase font-bold text-slate-400 bg-slate-200/50 px-1 rounded mr-1">${database[mKey].label}</span> ${sources[sKey].label}
+                                     </label>`;
+                    
+                    div.querySelector('input').addEventListener('change', (e) => {
+                        if (e.target.checked) {
+                            if (!checkedSourceKeys.includes(sKey)) checkedSourceKeys.push(sKey);
+                        } else {
+                            checkedSourceKeys = checkedSourceKeys.filter(sk => sk !== sKey);
+                        }
+                        countSource.textContent = checkedSourceKeys.length;
+                        renderTable();
                     });
                     sourceDropdown.appendChild(div);
-                }
+                });
             });
             countSource.textContent = checkedSourceKeys.length;
         }
 
-        function handleSourceCheckboxChange(srcKey, isChecked) {
-            if (isChecked) {
-                if (!checkedSourceKeys.includes(srcKey)) checkedSourceKeys.push(srcKey);
-            } else {
-                checkedSourceKeys = checkedSourceKeys.filter(k => k !== srcKey);
-            }
-            countSource.textContent = checkedSourceKeys.length;
-            renderTable();
+        function getAllUniqueRisks() {
+            const riskMap = {};
+            Object.keys(database).forEach(mKey => {
+                Object.keys(database[mKey].sources).forEach(sKey => {
+                    database[mKey].sources[sKey].items.forEach(item => {
+                        if (!riskMap[item.risque]) {
+                            riskMap[item.risque] = [];
+                        }
+                        riskMap[item.risque].push({ mKey, sKey });
+                    });
+                });
+            });
+            return riskMap;
         }
 
-        // Action lors du clic sur un Risque (Multichoix)
-        function handleRiskCheckboxChange(riskName, isChecked) {
-            if (isChecked) {
-                if (!checkedRisks.includes(riskName)) checkedRisks.push(riskName);
-            } else {
-                checkedRisks = checkedRisks.filter(r => r !== riskName);
-            }
-            countRisks.textContent = checkedRisks.length;
-            updateRiskLocations();
-            renderTable();
-        }
-
-        // Analyse la BDD et affiche instantanément dans quelle activité et source se trouve le risque coché
-        function updateRiskLocations() {
-            riskLocationsContainer.innerHTML = '';
+        function initRiskMultichoice() {
+            const riskMap = getAllUniqueRisks();
+            riskMultichoiceList.innerHTML = '';
             
-            if (checkedRisks.length === 0) {
+            Object.keys(riskMap).sort().forEach((riskName, index) => {
+                const div = document.createElement('div');
+                div.className = "risk-item-row flex items-center gap-2 p-1 hover:bg-slate-200/60 rounded text-xs transition-colors";
+                div.setAttribute('data-[name]', riskName.toLowerCase());
+                div.innerHTML = `<input type="checkbox" id="risk-check-${index}" value="${riskName}" class="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                 <label for="risk-check-${index}" class="cursor-pointer text-slate-700 select-none flex-grow">${riskName}</label>`;
+                
+                div.querySelector('input').addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        if (!checkedRiskNames.includes(riskName)) checkedRiskNames.push(riskName);
+                    } else {
+                        checkedRiskNames = checkedRiskNames.filter(r => r !== riskName);
+                    }
+                    countRisks.textContent = checkedRiskNames.length;
+                    renderRiskLocations();
+                    renderTable();
+                });
+                riskMultichoiceList.appendChild(div);
+            });
+        }
+
+        function filterRiskList() {
+            const q = document.getElementById('risk-search-input').value.toLowerCase();
+            const rows = riskMultichoiceList.querySelectorAll('.risk-item-row');
+            rows.forEach(row => {
+                const text = row.getAttribute('data-[name]');
+                if (text.includes(q)) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        }
+
+        function clearRiskSelection() {
+            checkedRiskNames = [];
+            document.getElementById('risk-search-input').value = '';
+            riskMultichoiceList.querySelectorAll('input').forEach(cb => cb.checked = false);
+            countRisks.textContent = 0;
+            filterRiskList();
+            renderRiskLocations();
+            renderTable();
+        }
+
+        function renderRiskLocations() {
+            if (checkedRiskNames.length === 0) {
                 riskLocationBox.classList.add('hidden');
                 return;
             }
-
             riskLocationBox.classList.remove('hidden');
-
-            checkedRisks.forEach(risk => {
-                // Trouver toutes les occurrences de ce risque dans la BDD
-                for (const mainKey in database) {
-                    for (const srcKey in database[mainKey].sources) {
-                        const hasRisk = database[mainKey].sources[srcKey].items.some(item => item.risque === risk);
-                        if (hasRisk) {
-                            const badge = document.createElement('div');
-                            badge.className = "inline-flex flex-col bg-amber-50 border border-amber-300 rounded px-2.5 py-1 text-[11px] text-amber-900 shadow-xs";
-                            badge.innerHTML = `
-                                <div><span class="font-bold">⚠️ ${risk}</span></div>
-                                <div class="text-[10px] text-slate-500">📍 Situé dans : <span class="font-semibold text-slate-700">${database[mainKey].label}</span> &gt; <span class="italic text-indigo-700">${database[mainKey].sources[srcKey].label}</span></div>
-                            `;
-                            riskLocationsContainer.appendChild(badge);
-                        }
-                    }
-                }
+            riskLocationsContainer.innerHTML = '';
+            
+            const riskMap = getAllUniqueRisks();
+            
+            checkedRiskNames.forEach(riskName => {
+                const locs = riskMap[riskName] || [];
+                locs.forEach(loc => {
+                    const mLabel = database[loc.mKey].label;
+                    const sLabel = database[loc.mKey].sources[loc.sKey].label;
+                    const span = document.createElement('span');
+                    span.className = "inline-flex items-center gap-1 bg-indigo-50 border border-indigo-200 text-indigo-700 font-medium rounded px-2 py-0.5 text-[10px]";
+                    span.innerHTML = `<strong>${riskName}</strong> &rarr; ${mLabel} (${sLabel})`;
+                    riskLocationsContainer.appendChild(span);
+                });
             });
         }
 
-        // Remise à zéro uniquement des filtres risques
-        function clearRiskSelection() {
-            checkedRisks = [];
-            countRisks.textContent = '0';
-            riskSearchInput.value = '';
-            const checkboxes = riskMultichoiceList.querySelectorAll('input[type="checkbox"]');
-            checkboxes.forEach(cb => cb.checked = false);
-            filterRiskList();
-            updateRiskLocations();
-            renderTable();
-        }
-
-        // Moteur de rendu réactif prenant en compte les Activités ET la sélection de risques
         function renderTable() {
             tableBody.innerHTML = '';
-            let linesRendered = 0;
+            let rowsCreated = 0;
 
-            // Déterminer quelles clés d'activités explorer (si aucune activité cochée, on regarde toute la BDD)
-            const mainKeysToExplore = checkedMainKeys.length > 0 ? checkedMainKeys : Object.keys(database);
+            Object.keys(database).forEach(mKey => {
+                const mainAct = database[mKey];
+                Object.keys(mainAct.sources).forEach(sKey => {
+                    const srcAct = mainAct.sources[sKey];
+                    
+                    const isSourceChecked = checkedSourceKeys.includes(sKey);
 
-            mainKeysToExplore.forEach(mainKey => {
-                const mainLabel = database[mainKey].label;
-                const sources = database[mainKey].sources;
-
-                for (const srcKey in sources) {
-                    // Filtrage par activité source si applicable
-                    if (checkedSourceKeys.length > 0 && !checkedSourceKeys.includes(srcKey)) {
-                        continue;
-                    }
-
-                    const sourceData = sources[srcKey];
-                    sourceData.items.forEach(item => {
-                        // Filtrage dynamique par risques : Si des risques sont cochés, la ligne doit correspondre à l'un d'eux
-                        if (checkedRisks.length > 0 && !checkedRisks.includes(item.risque)) {
-                            return;
+                    srcAct.items.forEach(item => {
+                        const isRiskChecked = checkedRiskNames.includes(item.risque);
+                        
+                        // Condition de filtrage croisé (Activités OU Recherche Risque spécifique)
+                        if (isSourceChecked || isRiskChecked) {
+                            rowsCreated++;
+                            const tr = document.createElement('tr');
+                            tr.className = "hover:bg-slate-50 transition-colors print:break-inside-avoid";
+                            tr.innerHTML = `
+                                <td class="p-3 font-semibold text-slate-900 border-r border-slate-200 bg-slate-50/50">${mainAct.label}</td>
+                                <td class="p-3 text-slate-700 font-medium border-r border-slate-200">${srcAct.label}</td>
+                                <td class="p-3 font-semibold text-indigo-900 border-r border-slate-200 bg-indigo-50/20">${item.risque}</td>
+                                <td class="p-3 text-slate-600 border-r border-slate-200 leading-relaxed">${item.mesures}</td>
+                                <td class="p-3 text-emerald-800 font-medium bg-emerald-50/10 leading-relaxed">${item.controles}</td>
+                            `;
+                            tableBody.appendChild(tr);
                         }
-
-                        linesRendered++;
-                        const tr = document.createElement('tr');
-                        tr.className = "hover:bg-slate-50 transition-colors divide-x divide-slate-200 odd:bg-slate-50/30";
-                        tr.innerHTML = `
-                            <td class="p-3 font-semibold text-slate-900 bg-slate-50/50">${mainLabel}</td>
-                            <td class="p-3 font-medium text-indigo-950">${sourceData.label}</td>
-                            <td class="p-3 text-amber-950 font-medium bg-amber-50/10">⚠️ ${item.risque}</td>
-                            <td class="p-3 text-slate-600 leading-relaxed">${item.mesures}</td>
-                            <td class="p-3 text-slate-600 leading-relaxed bg-slate-50/20 font-medium border-l">📋 ${item.controles}</td>
-                        `;
-                        tableBody.appendChild(tr);
                     });
-                }
+                });
             });
 
-            // Gestion d'affichage écran vide vs tableau complet
-            // Si l'utilisateur n'a absolument rien sélectionné (ni activité, ni risque), on force l'état d'attente
-            if (checkedMainKeys.length === 0 && checkedRisks.length === 0) {
-                resultsSection.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-            } else if (linesRendered > 0) {
+            if (rowsCreated > 0) {
                 emptyState.classList.add('hidden');
                 resultsSection.classList.remove('hidden');
             } else {
@@ -742,7 +504,6 @@
             }
         }
 
-        // Fonctions globales : Tout cocher / Tout décocher (Activités Générales)
         function toggleAllMain(checkAll) {
             checkedMainKeys = [];
             const checkboxes = mainDropdown.querySelectorAll('input[type="checkbox"]');
@@ -756,7 +517,6 @@
             renderTable();
         }
 
-        // Fonctions globales : Tout cocher / Tout décocher (Activités Sources)
         function toggleAllSource(checkAll) {
             checkedSourceKeys = [];
             const checkboxes = sourceDropdown.querySelectorAll('input[type="checkbox"]');
@@ -768,7 +528,7 @@
             renderTable();
         }
 
-        // Initialisation globale au chargement de la page
+        // Initialisation globale
         initMainDropdown();
         initRiskMultichoice();
     </script>
